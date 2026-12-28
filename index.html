@@ -1,0 +1,1796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChromaLab — Botanical Color &amp; Design Token Studio by Khaled</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ui:#f5f2ea;
+  --ui-2:#fbf9f4;
+  --ui-3:#ede8db;
+  --ui-4:#e3dccb;
+  --ink:#1b261e;
+  --ink-2:#46564a;
+  --ink-3:#5f6f63;
+  --line:#d5cebc;
+  --line-2:#bfb69f;
+  --app:#3a7d44;
+  --appon:#ffffff;
+  --moss:#2e5e36;
+  --clay:#b56547;
+  --ok:#1f7a3f;
+  --warn:#a16207;
+  --bad:#b91c1c;
+  --radius:14px;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --disp:'Fraunces',Georgia,serif;
+  --shadow:0 10px 30px rgba(27,38,30,.07);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:clip}
+body{
+  background:var(--ui);
+  color:var(--ink);
+  font:14.5px/1.58 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(65% 45% at 88% -6%, color-mix(in srgb, var(--app) 16%, transparent), transparent 68%),
+    radial-gradient(50% 42% at 6% 102%, color-mix(in srgb, var(--clay) 11%, transparent), transparent 65%),
+    radial-gradient(rgba(27,38,30,.055) 1px, transparent 1px);
+  background-size:auto, auto, 24px 24px;
+  background-attachment:fixed;
+}
+#sky{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:1;
+}
+a{color:inherit;text-decoration:none}
+button,select,textarea,input[type=text],input[type=url]{
+  font:inherit;color:var(--ink);background:var(--ui-2);
+  border:1px solid var(--line);border-radius:9px;padding:8px 12px;
+  outline:none;max-width:100%;
+  transition:border-color .15s,background .15s,transform .12s,box-shadow .15s;
+}
+button:hover{border-color:var(--line-2);background:var(--ui-3)}
+button:active{transform:scale(.97)}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600}
+textarea,input[type=text],input[type=url]{width:100%}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--app);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--app) 18%,transparent);
+}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink-2)}
+.dim{color:var(--ink-3)}
+.btn-primary{
+  background:var(--app);color:var(--appon);border-color:transparent;font-weight:600;
+  box-shadow:0 4px 14px color-mix(in srgb,var(--app) 28%,transparent);
+}
+.btn-primary:hover{
+  background:color-mix(in srgb,var(--app) 88%,#000);border-color:transparent;
+}
+.btn-ghost{background:var(--ui-2);border-color:var(--line);color:var(--ink-2)}
+.btn-ghost:hover{color:var(--ink);background:var(--ui-3)}
+.btn-sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn-icon{width:34px;height:34px;padding:0;border-radius:50%}
+
+/* TOP NAV */
+.top{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:10px 18px;
+  background:rgba(245,242,234,.84);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  display:flex;align-items:center;gap:9px;
+  font:700 17px/1 var(--disp);letter-spacing:-.02em;
+  margin-right:6px;padding:4px 4px 4px 0;
+}
+.brand-dot{
+  width:26px;height:26px;border-radius:8px 14px 8px 14px;
+  background:linear-gradient(135deg,var(--app),color-mix(in srgb,var(--app) 55%,#d4a373));
+  box-shadow:0 4px 14px color-mix(in srgb,var(--app) 35%,transparent);
+  display:grid;place-items:center;color:var(--appon);font:700 11px var(--mono);
+}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;min-width:0}
+.nav-links a{
+  font-size:13px;font-weight:600;color:var(--ink-2);
+  padding:6px 11px;border-radius:99px;transition:all .16s;
+}
+.nav-links a:hover{color:var(--ink);background:var(--ui-3)}
+.nav-links a.on{
+  color:var(--appon);background:var(--app);
+}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.kbd-btn{
+  font:500 12px var(--mono);color:var(--ink-2);
+  background:var(--ui-2);border:1px solid var(--line);border-radius:99px;
+  padding:6px 11px;gap:6px;
+}
+.kbd{
+  font:500 10px var(--mono);color:var(--ink-2);
+  background:var(--ui-3);border:1px solid var(--line-2);
+  border-radius:5px;padding:1px 5px;
+}
+.info-btn{
+  font:700 14px/1 var(--disp);font-style:italic;
+  color:var(--ink-2);border:1px solid var(--line);background:var(--ui-2);
+}
+.info-btn.on,.info-btn:hover{
+  color:var(--appon);background:var(--app);border-color:transparent;
+}
+
+/* LAYOUT */
+.wrap{position:relative;z-index:2;max-width:1360px;margin:0 auto;padding:22px 18px 68px;min-width:0}
+.page{display:none;min-width:0}
+.page.on{display:block;animation:fadeUp .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head h1,.sec-head h2{font:700 clamp(24px,3.2vw,32px)/1.12 var(--disp);letter-spacing:-.025em;margin:0}
+.sec-head p{margin:6px 0 0;color:var(--ink-2);font-size:13.5px;max-width:720px}
+.eyebrow{
+  font:600 11px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;
+  color:color-mix(in srgb,var(--app) 82%,#111);margin-bottom:8px;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.eyebrow::before{
+  content:"";width:8px;height:8px;border-radius:0 8px 0 8px;
+  background:var(--app);transform:rotate(-15deg);
+}
+
+.panel{
+  background:rgba(251,249,244,.9);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(8px);
+  min-width:0;max-width:100%;
+}
+.panel-title{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font:600 11.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-2);margin:0 0 12px;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font:600 11px/1 var(--mono);padding:4px 8px;border-radius:99px;
+  background:var(--ui-3);border:1px solid var(--line-2);color:var(--ink-2);
+  white-space:nowrap;
+}
+.badge.ok{color:var(--ok);border-color:rgba(31,122,63,.3);background:rgba(31,122,63,.09)}
+.badge.warn{color:var(--warn);border-color:rgba(161,98,7,.3);background:rgba(161,98,7,.09)}
+.badge.bad{color:var(--bad);border-color:rgba(185,28,28,.3);background:rgba(185,28,28,.09)}
+
+/* HOME */
+.hero{
+  min-height:76vh;display:flex;flex-direction:column;justify-content:center;
+  max-width:920px;margin:0 auto;padding:24px 0;
+}
+.hero h1{
+  font:700 clamp(38px,7.5vw,78px)/1.03 var(--disp);
+  letter-spacing:-.035em;margin:8px 0 16px;
+}
+.hero h1 span{
+  color:var(--app);
+}
+.hero p.lead{font-size:17px;color:var(--ink-2);max-width:610px;margin:0 0 26px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.stat{
+  background:rgba(251,249,244,.88);border:1px solid var(--line);
+  border-radius:14px;padding:15px;box-shadow:var(--shadow);min-width:0;
+}
+.stat .k{font:600 10.5px var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+.stat .v{font:700 20px var(--disp);margin:6px 0 3px}
+.stat .d{font-size:12.5px;color:var(--ink-2)}
+
+/* STUDIO */
+.studio-grid{display:grid;gap:18px;grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}
+.studio-grid > *,.drive-grid > *,.dev-grid > *,.grid2 > *,.pv-dash > *,.pv-kpis > *,.pv-cards2 > *{min-width:0}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.field{min-width:0}
+.field label{
+  display:block;font:600 11px var(--mono);color:var(--ink-2);
+  margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em;
+}
+
+/* MODERN DROPZONE */
+.dropzone{
+  position:relative;
+  border:1.5px dashed var(--line-2);
+  border-radius:12px;
+  padding:20px 14px;
+  text-align:center;
+  background:linear-gradient(180deg,var(--ui-2),color-mix(in srgb,var(--ui-3) 55%,transparent));
+  cursor:pointer;
+  transition:border-color .18s,background .18s,box-shadow .18s;
+}
+.dropzone:hover,.dropzone.drag{
+  border-color:var(--app);
+  background:color-mix(in srgb,var(--app) 8%,var(--ui-2));
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--app) 14%,transparent);
+}
+.dropzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.dz-icon{
+  width:42px;height:42px;margin:0 auto 10px;border-radius:12px 18px 12px 18px;
+  background:color-mix(in srgb,var(--app) 14%,var(--ui-2));
+  border:1px solid color-mix(in srgb,var(--app) 28%,var(--line));
+  display:grid;place-items:center;color:var(--app);
+}
+.dz-title{font-weight:700;font-size:13.5px;color:var(--ink)}
+.dz-sub{font-size:12px;color:var(--ink-3);margin-top:4px}
+.dz-preview{margin-top:12px;display:none}
+.dz-preview.on{display:block}
+.canvas-wrap{
+  position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line-2);
+  background:#1f241f;max-height:210px;display:grid;place-items:center;
+}
+.canvas-wrap canvas{max-width:100%;max-height:210px;display:block;cursor:crosshair}
+.dz-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font:500 11.5px var(--mono);color:var(--ink-2);gap:8px;flex-wrap:wrap}
+
+/* SWATCHES */
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.sw{
+  display:flex;flex-direction:column;align-items:stretch;text-align:left;
+  padding:5px;border-radius:10px;background:var(--ui-2);border:1px solid var(--line);
+  animation:popIn .32s backwards;min-width:0;
+  transition:transform .16s,border-color .16s,box-shadow .16s;
+}
+.sw:hover{transform:translateY(-3px) rotate(-.6deg);border-color:var(--line-2);box-shadow:0 8px 18px rgba(27,38,30,.1)}
+.sw .chip{height:44px;border-radius:7px;width:100%;margin-bottom:6px;border:1px solid rgba(0,0,0,.08)}
+.sw .hex{font:600 11.5px var(--mono);color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.sw .okl{font:500 10.5px var(--sans);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ROLE SEGMENTED */
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--ui-3);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.seg button{background:transparent;border:0;font-size:12px;color:var(--ink-2);padding:6px 6px;border-radius:7px}
+.seg button.on{background:var(--ui-2);color:var(--ink);box-shadow:0 2px 6px rgba(27,38,30,.08)}
+
+.color-ctrl{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 10px;background:var(--ui-2);border:1px solid var(--line);border-radius:10px;min-width:0;
+}
+.color-ctrl-l{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.color-ctrl input[type=color]{
+  -webkit-appearance:none;appearance:none;flex:0 0 30px;width:30px;height:30px;padding:0;
+  border:1px solid rgba(0,0,0,.15);border-radius:8px;background:none;cursor:pointer;
+}
+.color-ctrl input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.color-ctrl input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+.color-ctrl .lbl{font-size:12.5px;font-weight:700}
+.color-ctrl .val{font:500 10.5px var(--mono);color:var(--ink-2);overflow-wrap:anywhere}
+
+/* SCALE */
+.scale-wrap{overflow-x:auto;max-width:100%}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(26px,1fr));border-radius:9px;overflow:hidden;border:1px solid var(--line);margin-top:6px;min-width:286px}
+.scale button{
+  height:42px;border:0;border-radius:0;padding:0 0 3px;
+  display:flex;align-items:flex-end;justify-content:center;
+  font:600 9px var(--mono);
+}
+
+/* MATRIX */
+.matrix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.m-cell{background:var(--ui);border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0}
+.m-cell .top-m{display:flex;justify-content:space-between;align-items:center;gap:4px;font:600 10px var(--mono);color:var(--ink-2);flex-wrap:wrap}
+.m-cell .ratio{font:700 16px var(--mono);margin:5px 0 0}
+
+/* PREVIEW WORKBENCH */
+.preview-shell{
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  background:var(--ui-2);box-shadow:var(--shadow);min-width:0;max-width:100%;
+}
+.preview-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;background:var(--ui-3);border-bottom:1px solid var(--line);
+}
+.win-dots{display:flex;gap:6px}
+.win-dots i{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+.win-dots i:first-child{background:#c95c48}
+.win-dots i:nth-child(2){background:#d99b38}
+.win-dots i:nth-child(3){background:#4f8d54}
+.tabs{display:flex;gap:4px;background:var(--ui);padding:3px;border-radius:99px;border:1px solid var(--line)}
+.tabs button{border:0;background:transparent;font-size:12px;padding:5px 11px;border-radius:99px;color:var(--ink-2)}
+.tabs button.on{background:var(--ui-2);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+#site{
+  background:var(--bg);color:var(--tx);font-family:var(--bf);
+  padding:22px;transition:background-color .38s,color .38s;
+  min-height:460px;font-size:14.5px;line-height:1.55;
+}
+#site *{transition:background-color .38s,color .38s,border-color .38s}
+.pv-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--bd)}
+.pv-nav b{font-family:var(--hf);font-size:19px;letter-spacing:-.02em}
+.pv-nav .links{display:flex;gap:14px;font-size:13.5px;flex-wrap:wrap;color:var(--mt)}
+.pv-btn{background:var(--ac);color:var(--on);border:0;padding:9px 15px;border-radius:9px;font-weight:700;font-size:13.5px;cursor:default}
+.pv-btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.pv-dash{display:grid;grid-template-columns:165px minmax(0,1fr);gap:14px;margin-top:16px}
+.pv-side{background:var(--sf);border:1px solid var(--bd);border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:5px;font-size:13.5px}
+.pv-side div{padding:7px 10px;border-radius:7px;color:var(--mt)}
+.pv-side div.act{background:var(--ac);color:var(--on);font-weight:700}
+.pv-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.pv-card{background:var(--sf);border:1px solid var(--bd);border-radius:11px;padding:14px;min-width:0}
+.pv-card .k{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mt)}
+.pv-card .v{font:700 22px var(--hf);margin:4px 0 4px}
+.pv-bars{display:flex;align-items:flex-end;gap:6px;height:82px;margin-top:10px}
+.pv-bars i{flex:1;border-radius:5px 5px 0 0;background:var(--ac)}
+.pv-bars i:nth-child(even){opacity:.55}
+.table-scroll{width:100%;overflow-x:auto}
+.pv-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px;min-width:340px}
+.pv-table th,.pv-table td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--bd)}
+.pv-table th{color:var(--mt);font-weight:700;font-size:11.5px;text-transform:uppercase}
+.pv-pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700;background:var(--ac);color:var(--on)}
+.pv-hero{padding:34px 4px 20px;max-width:620px}
+.pv-hero h3{font:700 clamp(28px,4.6vw,44px)/1.08 var(--hf);margin:0 0 12px;letter-spacing:-.025em}
+.pv-hero p{font-size:15.5px;color:var(--mt);margin:0 0 20px}
+.pv-cards2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.pv-code{
+  background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:12px;
+  font:12.5px/1.6 var(--mono);overflow-x:auto;margin-top:10px;max-width:100%;
+}
+.pv-input{
+  background:transparent;border:1px solid var(--bd);color:var(--tx);
+  border-radius:8px;padding:9px 11px;font-size:13.5px;width:100%;
+}
+
+/* AI SAVE BANNER */
+.save-card{
+  display:none;margin-top:12px;padding:12px;border-radius:10px;
+  background:color-mix(in srgb,var(--app) 10%,var(--ui-2));
+  border:1px solid color-mix(in srgb,var(--app) 36%,var(--line));
+}
+.save-card.on{display:block;animation:fadeUp .25s ease}
+.save-card .t{font:600 12px var(--mono);color:var(--ink);margin-bottom:8px}
+
+/* LIBRARY */
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(285px,100%),1fr));gap:14px}
+.item{
+  background:var(--ui-2);border:1px solid var(--line);border-radius:14px;
+  padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);
+  transition:border-color .16s,transform .16s,box-shadow .22s;min-width:0;
+}
+.item:hover{border-color:var(--line-2);box-shadow:0 16px 34px rgba(27,38,30,.12)}
+.item img{width:100%;height:112px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+.strip{display:flex;height:22px;border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.strip i{flex:1}
+.item-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.item-meta b{font:700 16px var(--disp)}
+.tag-chip{font:600 10.5px var(--mono);padding:3px 8px;border-radius:99px;background:var(--ui-3);border:1px solid var(--line-2);color:var(--ink-2)}
+
+/* MEANINGS */
+.note-banner{
+  display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:11px;
+  background:color-mix(in srgb,var(--clay) 9%,var(--ui-2));
+  border:1px solid color-mix(in srgb,var(--clay) 30%,var(--line));
+  font-size:13px;color:var(--ink-2);margin-bottom:16px;
+}
+.note-banner b{color:var(--ink)}
+.filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.pill-filter{
+  font:600 12.5px var(--sans);padding:6px 13px;border-radius:99px;
+  background:var(--ui-2);border:1px solid var(--line);color:var(--ink-2);
+}
+.pill-filter.on,.pill-filter:hover{background:var(--app);color:var(--appon);border-color:transparent}
+.mean-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(275px,100%),1fr));gap:14px}
+.m-card{
+  background:var(--ui-2);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);min-width:0;
+  transition:transform .16s,border-color .16s;
+}
+.m-card:hover{transform:translateY(-3px);border-color:var(--line-2)}
+.m-swatch{
+  height:92px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;
+  font-family:var(--mono);
+}
+.m-swatch .cname{font:700 17px var(--disp)}
+.m-body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.m-body p{margin:0;font-size:13px;color:var(--ink-2)}
+.m-works{display:flex;flex-wrap:wrap;gap:5px}
+.m-works span{
+  font:500 11px var(--mono);padding:3px 7px;border-radius:6px;
+  background:var(--ui-3);border:1px solid var(--line);color:var(--ink);
+}
+.m-foot{margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* DRIVE & PUBLISH */
+.drive-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px}
+.code-box{
+  background:#1c251f;border:1px solid #2d3a31;border-radius:10px;
+  padding:12px;font:12px/1.6 var(--mono);color:#dcead8;
+  overflow-x:auto;max-width:100%;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.step-list{display:flex;flex-direction:column;gap:10px;margin:10px 0 0;padding:0;list-style:none}
+.step-list li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2)}
+.step-num{
+  flex:0 0 22px;height:22px;border-radius:7px;background:var(--ui-3);border:1px solid var(--line-2);
+  display:grid;place-items:center;font:700 11px var(--mono);color:var(--app);
+}
+
+/* DEVELOPER INFO */
+.dev-grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:16px}
+.avatar{
+  width:70px;height:70px;border-radius:18px 26px 18px 26px;flex:0 0 70px;
+  background:linear-gradient(135deg,var(--app),var(--clay));
+  display:grid;place-items:center;font:700 26px var(--disp);color:#fff;
+  box-shadow:0 8px 22px color-mix(in srgb,var(--app) 30%,transparent);
+}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--ink-3);font:600 11px var(--mono)}
+.link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px}
+.link-card{
+  display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:10px;
+  background:var(--ui);border:1px solid var(--line);min-width:0;
+  transition:border-color .15s,transform .15s;
+}
+.link-card:hover{border-color:var(--app);transform:translateY(-1px)}
+.link-card .lt{font:600 10.5px var(--mono);color:var(--ink-3);text-transform:uppercase}
+.link-card .lv{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* TOAST */
+#toast{
+  position:fixed;bottom:18px;right:18px;z-index:50;
+  background:#1b261e;color:#f5f2ea;border:1px solid #354739;
+  border-left:4px solid var(--app);border-radius:10px;
+  padding:10px 14px;font:500 12.5px var(--mono);
+  box-shadow:0 12px 30px rgba(0,0,0,.22);
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:all .2s;
+  max-width:min(360px,92vw);
+}
+#toast.on{opacity:1;transform:translateY(0)}
+
+/* COMMAND PALETTE */
+.cmd-backdrop{
+  position:fixed;inset:0;z-index:60;background:rgba(27,38,30,.45);backdrop-filter:blur(5px);
+  display:none;align-items:flex-start;justify-content:center;padding:12vh 12px 0;
+}
+.cmd-backdrop.on{display:flex}
+.cmd-box{
+  width:min(540px,100%);background:var(--ui-2);border:1px solid var(--line-2);
+  border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(27,38,30,.28);
+}
+.cmd-box input{
+  border:0;border-bottom:1px solid var(--line);border-radius:0;
+  padding:14px 16px;font-size:14px;background:var(--ui-2);
+}
+.cmd-box input:focus{box-shadow:none}
+.cmd-list{max-height:320px;overflow-y:auto;padding:6px}
+.cmd-item{
+  width:100%;justify-content:space-between;background:transparent;border:0;
+  padding:10px 12px;border-radius:8px;font-size:13.5px;color:var(--ink);text-align:left;
+}
+.cmd-item:hover{background:var(--ui-3)}
+.cmd-item span.sub{font:500 11px var(--mono);color:var(--ink-3)}
+
+/* RESPONSIVE */
+@media(max-width:980px){
+  .studio-grid,.drive-grid,.dev-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:680px){
+  .top{padding:8px 12px;gap:6px}
+  .kbd-btn .kbd-lbl{display:none}
+  .wrap{padding:16px 12px 56px}
+  .panel{padding:13px}
+  #site{padding:14px}
+  .pv-dash,.pv-kpis,.pv-cards2,.grid2{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:440px){
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .matrix{grid-template-columns:minmax(0,1fr)}
+  .nav-links a{padding:5px 9px;font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+.hero .lead,.stat-grid,.eyebrow,.sec-head p,.dz-sub,#bands p,#studio .panel:has(#copySpecBox),#drive .panel:has(#configSnippet),#info .panel:has(#devCodeBox),#info .panel:has(#devLinks){display:none!important}
+.btn-icon{display:grid;place-items:center}
+
+:root{--sans:Arial,Helvetica,sans-serif;--disp:Arial,Helvetica,sans-serif;--mono:Arial,Helvetica,sans-serif;--ui:#fff;--ui-2:#fff;--ui-3:#f2f4f5;--ui-4:#e8ebed;--line:#e2e6e9;--line-2:#cbd2d7}
+:root[data-look=cream]{--ui:#faf6ec;--ui-2:#fffdf7;--ui-3:#f1ebdc;--ui-4:#e8e0cc;--line:#ddd5c0;--line-2:#c6bda5}
+:root[data-look=mist]{--ui:#eef3f6;--ui-2:#f9fbfc;--ui-3:#e2eaef;--ui-4:#d6e0e7;--line:#d0dbe2;--line-2:#b5c4ce}
+body{background-image:none}
+.top{background:var(--ui-2)}
+#scale,*:has(+ #scale),#matrix,#copyTw,#studio .sec-head h2,#studio .badge,label:has(#autoAiDl),#studio *:has(+ * > [data-role=bg]){display:none!important}
+.color-ctrl input[type=color],.color-ctrl input[type=color]::-webkit-color-swatch{border-radius:50%}
+#wheel{width:180px;height:180px;margin:14px auto 8px;border-radius:50%;background:radial-gradient(closest-side,#fff,#fff0),conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red);cursor:crosshair;touch-action:none}
+#shade{display:block;width:180px;margin:0 auto 10px}
+.look{width:20px;height:20px;padding:0;border-radius:50%;border:1px solid #889}
+#help{position:fixed;top:60px;right:16px;z-index:50;width:min(280px,calc(100vw - 32px));padding:14px;background:var(--ui-2);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 12px 32px #0002}
+#help small{display:block;margin-top:10px;opacity:.7}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav class="top">
+  <a href="#home" class="brand"><span class="brand-dot">CL</span><span>ChromaLab</span></a>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#studio">Studio</a>
+    <a href="#library">Library</a>
+    <a href="#meanings">Meanings</a>
+    <a href="#drive">Backup</a>
+  </div>
+  <div class="nav-right">
+    <button class="kbd-btn" id="openCmd" title="Command Palette"><span class="kbd-lbl">Search</span> <span class="kbd">Ctrl K</span></button>
+    <a href="#info" class="btn-icon info-btn" id="infoNav" title="Developer Info" aria-label="Developer Info">i</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="page" id="home">
+  <div class="hero">
+    <div class="eyebrow">Botanical Color &amp; Design Token Studio</div>
+    <h1>Colors gathered from nature.<br><span>Built for real websites.</span></h1>
+    <p class="lead">Drop in a forest photo, paste HEX codes, or explore color associations. Extract clean, readable palettes without muddy browns, preview them live, and export an AI-ready spec file whenever you want.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" style="padding:11px 22px;border-radius:99px" href="#studio">Open Studio &rarr;</a>
+      <a class="btn-ghost" style="padding:11px 18px;border-radius:99px;border:1px solid var(--line)" href="#meanings">Color Meanings</a>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><div class="k">01 // Extractor</div><div class="v">Balanced K-Means++</div><div class="d">Drag-drop, browse, or paste images. Separates light, dark, and vivid tones so tree photos stay crisp.</div></div>
+      <div class="stat"><div class="k">02 // AI Spec</div><div class="v">On-Demand .md / JSON</div><div class="d">Nothing downloads automatically unless you tick it. Export structured prompts for any AI anytime.</div></div>
+      <div class="stat"><div class="k">03 // Backup</div><div class="v">Drive Folder Link</div><div class="d">Save your Drive link in code or here, then download and upload your JSON backup manually.</div></div>
+      <div class="stat"><div class="k">04 // Publish</div><div class="v">Standalone Showcase</div><div class="d">Generate a clean public <code class="mono">index.html</code> page ready for GitHub Pages or Netlify Drop.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<section class="page" id="studio">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Palette Studio</div>
+      <h2>Extract, test &amp; export design tokens</h2>
+    </div>
+    <div class="row">
+      <button class="btn-ghost btn-sm" id="shuffle">Surprise me <span class="kbd">R</span></button>
+      <button class="btn-ghost btn-sm" id="invertMode">Flip Dark/Light</button>
+      <button class="btn-ghost btn-sm" id="copyCss">Copy CSS</button>
+      <button class="btn-ghost btn-sm" id="copyTw">Tailwind v4</button>
+      <button class="btn-primary btn-sm" id="copyAiTop">Copy AI Prompt</button>
+    </div>
+  </div>
+
+  <div class="studio-grid">
+    <div class="stack">
+      <!-- 1. MODERN IMAGE DROPZONE -->
+      <div class="panel">
+        <div class="panel-title"><span>Colors</span><span class="badge">Ctrl+V paste</span></div>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="file" accept="image/*">
+          <div class="dz-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div class="dz-title">Drop a photo, click to browse, or paste</div>
+          <div class="dz-sub">PNG, JPG, WebP &bull; Stays 100% on your device</div>
+        </div>
+        <div class="dz-preview" id="dzPreview">
+          <div class="canvas-wrap"><canvas id="pickCanvas"></canvas></div>
+          <div class="dz-meta">
+            <span id="dzInfo">Click image to sample into active role</span>
+            <button class="btn-ghost btn-sm" id="clearImg" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="row" style="flex-wrap:nowrap">
+            <input type="text" id="paste" class="mono" placeholder="HEX: #f4f1de #2f3e2c #6a994e" style="font-size:12px;min-width:0">
+            <button class="btn-sm" id="usePaste" style="white-space:nowrap">Apply</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="field"><label>Tapping swatch or photo sets</label></div>
+          <div class="seg" id="roleSeg">
+            <button type="button" data-role="bg" class="on">Background</button>
+            <button type="button" data-role="tx">Text</button>
+            <button type="button" data-role="ac">Accent</button>
+          </div>
+        </div>
+
+        <div class="swatches" id="swatches"></div>
+      </div>
+
+      <!-- 2. TOKENS & FONTS -->
+      <div class="panel">
+        <div class="panel-title"><span>Style</span><button class="btn-ghost btn-sm" id="autoFix">Make readable</button></div>
+        <div class="stack" style="gap:8px">
+          <div class="color-ctrl">
+            <div class="color-ctrl-l"><input type="color" id="bg"><div style="min-width:0"><div class="lbl">Background</div><div class="val" id="bgVal"></div></div></div>
+            <span class="badge">Surface</span>
+          </div>
+          <div class="color-ctrl">
+            <div class="color-ctrl-l"><input type="color" id="tx"><div style="min-width:0"><div class="lbl">Text</div><div class="val" id="txVal"></div></div></div>
+            <span class="badge">Ink</span>
+          </div>
+          <div class="color-ctrl">
+            <div class="color-ctrl-l"><input type="color" id="ac"><div style="min-width:0"><div class="lbl">Accent</div><div class="val" id="acVal"></div></div></div>
+            <span class="badge">Button</span>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:12px">
+          <div class="field"><label>Heading Font</label><select id="hf" style="width:100%"></select></div>
+          <div class="field"><label>Body Font</label><select id="bf" style="width:100%"></select></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="field"><label>Accent Tonal Scale (50–950)</label></div>
+          <div class="scale-wrap"><div class="scale" id="scale"></div></div>
+        </div>
+
+        <div class="matrix" id="matrix"></div>
+      </div>
+
+      <!-- 3. SAVE & AI SPEC -->
+      <div class="panel">
+        <div class="panel-title"><span>Save</span><span class="badge ok">Any-AI Ready</span></div>
+        <div class="grid2">
+          <div class="field"><label>Theme Name</label><input type="text" id="name" placeholder="e.g. Sunlit Canopy"></div>
+          <div class="field"><label>Category / Tag</label><input type="text" id="tag" placeholder="e.g. Nature, Portfolio"></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin:10px 0 12px;font-size:12.5px;color:var(--ink-2);cursor:pointer">
+          <input type="checkbox" id="autoAiDl"> Also download AI spec (<code class="mono">.md</code>) automatically on save
+        </label>
+        <div class="row">
+          <button class="btn-primary" id="save" style="flex:1">Save Theme</button>
+        </div>
+        <div id="status" class="mono muted" style="font-size:11.5px;margin-top:8px"></div>
+
+        <div class="save-card" id="saveCard">
+          <div class="t">&#10003; Saved! Download or copy your AI-ready spec:</div>
+          <div class="row">
+            <button class="btn-sm btn-primary" id="dlAiMd">Download .md</button>
+            <button class="btn-sm" id="dlAiJson">Download .json</button>
+            <button class="btn-sm btn-ghost" id="copyAiCard">Copy Prompt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE PREVIEW WORKBENCH -->
+    <div class="stack">
+      <div class="preview-shell">
+        <div class="preview-bar">
+          <div class="row" style="gap:10px">
+            <div class="win-dots"><i></i><i></i><i></i></div>
+            <span class="mono dim" style="font-size:11.5px">preview.local</span>
+          </div>
+          <div class="tabs" id="pvTabs">
+            <button type="button" data-pv="landing" class="on">Website</button>
+            <button type="button" data-pv="dash">Dashboard</button>
+            <button type="button" data-pv="kit">UI Kit</button>
+          </div>
+        </div>
+        <div id="site"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>AI Design Spec Preview</span><button class="btn-ghost btn-sm" id="copySpecBox">Copy Spec</button></div>
+        <pre class="code-box" id="aiPreview" style="max-height:240px;margin:0"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section class="page" id="library">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Saved Collection</div>
+      <h2>Theme Library</h2>
+      <p>Stored locally in your browser. Load any theme back into Studio or export its AI-readable spec.</p>
+    </div>
+    <div class="row">
+      <input type="text" id="libSearch" placeholder="Search name or tag..." style="width:210px">
+      <button class="btn-ghost btn-sm" id="exportLibJson">Export Backup JSON</button>
+    </div>
+  </div>
+  <div class="lib-grid" id="lib"></div>
+</section>
+
+<!-- MEANINGS -->
+<section class="page" id="meanings">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Color Psychology &amp; Industry Guide</div>
+      <h2>Color Meanings &amp; Website Types</h2>
+      <p>20 curated color palettes mapped to common mood associations and the types of work or websites where they are often used.</p>
+    </div>
+  </div>
+  <div class="note-banner">
+    <span>&#9432;</span>
+    <div><b>Honest note:</b> These meanings are <b>common cultural and design associations, not scientifically proven effects.</b> Actual user perception depends heavily on context, contrast, audience, and photography.</div>
+  </div>
+  <div class="filter-bar" id="meanFilters"></div>
+  <div class="mean-grid" id="bands"></div>
+</section>
+
+<!-- DRIVE BACKUP -->
+<section class="page" id="drive">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Manual Cloud Backup</div>
+      <h2>Google Drive Backup Link</h2>
+      <p>This app does <b>not</b> auto-sync to Google Drive. It saves your Drive folder link so you can quickly open it and upload your downloaded JSON backup yourself.</p>
+    </div>
+  </div>
+
+  <div class="drive-grid">
+    <div class="stack">
+      <div class="panel">
+        <div class="panel-title"><span>Your Drive Folder Link</span><span class="badge" id="driveBadge">Not configured</span></div>
+        <div class="field">
+          <label>Google Drive Folder or File URL</label>
+          <input type="url" id="driveInput" class="mono" placeholder="https://drive.google.com/drive/folders/YOUR_FOLDER_ID">
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn-primary" id="saveDriveLink">Save Link</button>
+          <a class="btn-ghost" id="openDriveBtn" href="#" target="_blank" rel="noopener" style="padding:8px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px">Open Drive &nearr;</a>
+          <button class="btn-ghost" id="copyDriveLink">Copy Link</button>
+        </div>
+        <div id="driveStatus" class="mono muted" style="font-size:11.5px;margin-top:8px"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>Download &amp; Restore Backup</span><span class="badge" id="libCountBadge">0 themes</span></div>
+        <p class="muted" style="font-size:13px;margin:0 0 12px">Download your library file and upload it manually to your Drive folder. Restore it anytime below.</p>
+        <div class="row" style="margin-bottom:12px">
+          <button class="btn-primary" id="backup">Download library.json</button>
+          <button class="btn-ghost" id="backupAiAll">All AI Specs (.json)</button>
+        </div>
+        <div class="dropzone" id="restoreDrop" style="padding:16px">
+          <input type="file" id="restore" accept=".json">
+          <div class="dz-title">Drop backup <code class="mono">.json</code> or click to restore</div>
+          <div class="dz-sub">Merges new themes without overwriting existing ones</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span>Save Permanently In Code</span><span class="badge mono">Top of &lt;script&gt;</span></div>
+      <p class="muted" style="font-size:12.5px;margin:0 0 8px">Open <code class="mono">theme-library.html</code> and paste your Google Drive link inside <code class="mono">APP_CONFIG</code>:</p>
+      <pre class="code-box" id="configSnippet"></pre>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><span>Create a folder in Google Drive (e.g. <code class="mono">ChromaLab-Backups</code>) and copy its link.</span></li>
+        <li><span class="step-num">2</span><span>Paste it into <code class="mono">APP_CONFIG.driveLink</code> at the top of the script (or save it here in the browser).</span></li>
+        <li><span class="step-num">3</span><span>Click <b>Download library.json</b>, then click <b>Open Drive</b> and upload that file yourself.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="info">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Developer Info &amp; Credits</div>
+      <h2>About This Studio</h2>
+      <p>Saved permanently from <code class="mono">APP_CONFIG.developer</code> at the top of the script.</p>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:16px"><div class="panel-title">How to use</div><ul>
+<li><b>Photo:</b> drop it, browse, or paste with Ctrl+V.</li>
+<li><b>Typing box:</b> HEX, rgb(), hsl(), oklch() or a color name, then Enter.</li>
+<li><b>Apply:</b> choose Background, Text or Accent, then tap a swatch. Auto-fix AA makes text readable.</li>
+<li><b>Backup:</b> themes stay in this browser. Download library.json and upload it to Google Drive yourself.</li>
+<li><b>Meanings:</b> common associations, not proven effects. They change with culture and context.</li>
+<li><b>Keys:</b> Ctrl+K search, R randomize, Ctrl+S save.</li>
+</ul></div>
+<div class="dev-grid">
+    <div class="panel">
+      <div class="row" style="gap:14px;align-items:center;margin-bottom:14px">
+        <div class="avatar" id="devAvatar">K</div>
+        <div style="min-width:0">
+          <div style="font:700 22px var(--disp)" id="devName">Khaled</div>
+          <div class="muted" style="font-size:13px" id="devRole">Designer &amp; Developer</div>
+          <div class="badge ok" style="margin-top:6px" id="devVer">v2.1.0</div>
+        </div>
+      </div>
+      <p class="muted" style="font-size:13.5px;margin:0 0 14px" id="devBio"></p>
+      <div style="border-top:1px solid var(--line);padding-top:6px">
+        <div class="kv"><span>Brand</span><span id="devBrand"></span></div>
+        <div class="kv"><span>Year</span><span id="devYear"></span></div>
+        <div class="kv"><span>Location</span><span id="devLoc"></span></div>
+        <div class="kv"><span>Storage</span><span class="mono">localStorage + JSON</span></div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="panel">
+        <div class="panel-title"><span>Links &amp; Contact</span><span class="badge mono">APP_CONFIG.developer</span></div>
+        <div class="link-grid" id="devLinks"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>System &amp; Shortcuts</span></div>
+        <div class="grid2">
+          <div>
+            <div class="kv"><span>Extractor</span><span class="mono">Balanced K-Means++</span></div>
+            <div class="kv"><span>Color Space</span><span class="mono">sRGB / OKLCH</span></div>
+            <div class="kv"><span>Contrast</span><span class="mono">WCAG 2.1 AA/AAA</span></div>
+            <div class="kv"><span>AI Export</span><span class="mono">.md + .json</span></div>
+          </div>
+          <div>
+            <div class="kv"><span>Command Palette</span><span class="kbd">Ctrl + K</span></div>
+            <div class="kv"><span>Randomize</span><span class="kbd">R</span></div>
+            <div class="kv"><span>Save Theme</span><span class="kbd">Ctrl + S</span></div>
+            <div class="kv"><span>Paste Image</span><span class="kbd">Ctrl + V</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>Developer Config Snippet</span><button class="btn-ghost btn-sm" id="copyDevCode">Copy Snippet</button></div>
+        <pre class="code-box" id="devCodeBox" style="margin:0"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- COMMAND PALETTE -->
+<div class="cmd-backdrop" id="cmdBackdrop">
+  <div class="cmd-box">
+    <input type="text" id="cmdInput" placeholder="Jump to page or run action...">
+    <div class="cmd-list" id="cmdList"></div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+/* =========================================================================
+   USER CONFIG — EDIT YOUR DRIVE LINK & DEVELOPER INFO RIGHT HERE
+   ========================================================================= */
+const APP_CONFIG = {
+  // Paste your Google Drive folder or file share link below (manual backup only):
+  driveLink: '', // e.g. 'https://drive.google.com/drive/folders/YOUR_FOLDER_ID'
+
+  // Your permanent developer info shown in the "i" Info section:
+  developer: {
+    name: 'Khaled',
+    role: 'Designer & Developer',
+    brand: 'ChromaLab',
+    year: '2026',
+    version: 'v2.1.0',
+    location: 'Not set',
+    bio: 'Gathering natural color systems and turning them into clean, readable web design tokens.',
+    email: '',
+    github: '',
+    website: '',
+    x: ''
+  }
+};
+/* ========================================================================= */
+
+const FONTS = ['Roboto','Open Sans','Montserrat','Work Sans','DM Sans','Source Sans 3','Raleway','Merriweather','Rubik','Manrope',
+  'Fraunces','Playfair Display','Lora','Space Grotesk',
+  'Plus Jakarta Sans','Inter','Poppins','Bricolage Grotesque',
+  'Outfit','Nunito','JetBrains Mono','Hind Siliguri'
+];
+const FONT_URL = 'https://fonts.googleapis.com/css2?' +
+  FONTS.map(f => 'family=' + f.replace(/ /g, '+') + ':wght@400;500;600;700').join('&') +
+  '&display=swap';
+document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${FONT_URL}">`);
+
+const COLOR_MEANINGS = [
+  {hex:'#3a7d44',name:'Forest Moss',cat:'Nature & Eco',mood:'Commonly associated with growth, calm, and grounded trust.',works:['Eco Brands','Agriculture','Parks / Travel','Sustainability','Wellness']},
+  {hex:'#6a994e',name:'Canopy Leaf',cat:'Nature & Eco',mood:'Often feels fresh, hopeful, and approachable.',works:['Organic Food','Skincare','Gardening','Climate Tech','Nonprofits']},
+  {hex:'#14b8a6',name:'River Teal',cat:'Nature & Eco',mood:'Frequently paired with clarity, balance, and clean science.',works:['HealthTech','MedTech','Water / Outdoor','Biotech','Therapy']},
+  {hex:'#22c55e',name:'Spring Emerald',cat:'Nature & Eco',mood:'Commonly signals vitality, progress, and positive status.',works:['Fitness','FinTech UI','AgroTech','Habit Apps','Education']},
+  {hex:'#b56547',name:'Terracotta Clay',cat:'Warm & Craft',mood:'Often evokes warmth, earth, and handmade character.',works:['Ceramics','Interior Design','Cafes','Architecture','Artisan Shops']},
+  {hex:'#d97706',name:'Sunlit Amber',cat:'Warm & Craft',mood:'Commonly tied to warmth, craft, and golden attention.',works:['Coffee Roasters','Bakeries','Photography','Furniture','Hospitality']},
+  {hex:'#f97316',name:'Harvest Orange',cat:'Warm & Craft',mood:'Often feels energetic, welcoming, and action-oriented.',works:['Restaurants','Travel','Community','Creator Tools','Food Delivery']},
+  {hex:'#eab308',name:'Meadow Gold',cat:'Warm & Craft',mood:'Frequently used for optimism, daylight, and visibility.',works:['Maps / Guides','Kids EdTech','Deals','Events','Streetwear']},
+  {hex:'#b91c1c',name:'Autumn Crimson',cat:'Warm & Craft',mood:'Often linked to urgency, passion, and bold focus.',works:['Fine Dining','News / Media','Sports','Coffee / Wine','Flash Sales']},
+  {hex:'#2563eb',name:'Clear Lake Blue',cat:'Trust & Tech',mood:'Commonly associated with dependability, order, and calm focus.',works:['SaaS','Banking','Enterprise','Documentation','LegalTech']},
+  {hex:'#1e3a8a',name:'Deep Pine Navy',cat:'Trust & Tech',mood:'Often conveys authority, stability, and long-term trust.',works:['Consulting','Real Estate','Law Firms','Corporate','Finance']},
+  {hex:'#0ea5e9',name:'Open Sky',cat:'Trust & Tech',mood:'Frequently feels breezy, clear, and digitally open.',works:['Cloud / API','Weather','Mobile Apps','Education','Tourism']},
+  {hex:'#6366f1',name:'Twilight Indigo',cat:'Trust & Tech',mood:'Commonly used for modern engineering and analytical tools.',works:['AI Tools','DevTools','Dashboards','Analytics','Startups']},
+  {hex:'#7c3aed',name:'Wild Iris',cat:'Creative & Editorial',mood:'Often associated with imagination, craft, and originality.',works:['Design Tools','Music','Podcasts','Agencies','No-Code']},
+  {hex:'#a855f7',name:'Heather Violet',cat:'Creative & Editorial',mood:'Frequently suggests expressiveness and artistic flair.',works:['Portfolios','Streaming','Events','Art Shops','Fashion']},
+  {hex:'#ec4899',name:'Wild Rose',cat:'Creative & Editorial',mood:'Commonly feels playful, warm, and socially expressive.',works:['Beauty','Social Apps','Florists','Lifestyle','Boutiques']},
+  {hex:'#991b1b',name:'Oxblood Bark',cat:'Luxury & Heritage',mood:'Often associated with heritage, richness, and quiet drama.',works:['Editorial','Wine','Boutique Hotels','Watches','Bookstores']},
+  {hex:'#1f2b22',name:'Deep Cedar',cat:'Luxury & Heritage',mood:'Commonly conveys grounded restraint and crafted depth.',works:['Luxury Tech','Hardware','Architects','Portfolios','Dark Mode']},
+  {hex:'#5f6f63',name:'Lichen Slate',cat:'Luxury & Heritage',mood:'Often acts as a calm, neutral backdrop that lets content lead.',works:['Docs','Research','Minimal Shops','Photography','SaaS UI']},
+  {hex:'#f5f2ea',name:'Warm Linen',cat:'Luxury & Heritage',mood:'Frequently creates breathing room, softness, and gallery poise.',works:['Galleries','Magazines','Wellness','Blogs','Slow Fashion']}
+];
+
+const $ = id => document.getElementById(id);
+const HEX = /^#[0-9a-f]{6}$/i;
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const rgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const hex = a => '#' + a.map(v => clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('');
+const mix = (a,b,t) => hex(rgb(a).map((v,i) => v*(1-t) + rgb(b)[i]*t));
+const lum = h => {
+  const [r,g,b] = rgb(h).map(v => { v /= 255; return v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4; });
+  return .2126*r + .7152*g + .0722*b;
+};
+const ratio = (a,b) => { const [x,y] = [lum(a),lum(b)].sort((m,n) => n-m); return (x+.05)/(y+.05); };
+const best = h => ratio(h,'#0f1611') > ratio(h,'#ffffff') ? '#0f1611' : '#ffffff';
+const sat = h => {
+  const [r,g,b] = rgb(h).map(v => v/255), mx = Math.max(r,g,b), mn = Math.min(r,g,b);
+  return mx === mn ? 0 : (mx-mn)/(1 - Math.abs(mx+mn-1));
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const slug = s => (s || 'theme').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'theme';
+
+function toOklch(h){
+  const [r,g,b] = rgb(h).map(v => { v /= 255; return v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4; });
+  const l = Math.cbrt(.4122214708*r + .5363325363*g + .0514459929*b);
+  const m = Math.cbrt(.2119034982*r + .6806995451*g + .1073969566*b);
+  const s = Math.cbrt(.0883024619*r + .2817188376*g + .6299787005*b);
+  const L = .2104542553*l + .7936177850*m - .0040720468*s;
+  const A = 1.9779984951*l - 2.4285922050*m + .4505937099*s;
+  const B = .0259040371*l + .7827717662*m - .8086757660*s;
+  const C = Math.hypot(A,B);
+  const H = ((Math.atan2(B,A)*180/Math.PI) + 360) % 360;
+  return {L, C, H, str:`oklch(${(L*100).toFixed(1)}% ${C.toFixed(3)} ${H.toFixed(0)})`};
+}
+
+function shortMeaning(h){
+  const [r,g,b] = rgb(h).map(v => v/255), mx = Math.max(r,g,b), mn = Math.min(r,g,b), d = mx-mn, l = (mx+mn)/2;
+  if(l < .18) return 'Deep Bark';
+  if(l > .86) return 'Light Linen';
+  if(d < .10) return 'Neutral Stone';
+  const H = 60*(mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4);
+  if(H<15||H>=345) return 'Crimson / Bold';
+  if(H<42) return l<.42?'Earth / Clay':'Amber / Warm';
+  if(H<70) return 'Sun / Gold';
+  if(H<165) return 'Leaf / Growth';
+  if(H<200) return 'Teal / Fresh';
+  if(H<250) return 'Sky / Trust';
+  if(H<295) return 'Iris / Creative';
+  return 'Rose / Warm';
+}
+
+function buildScale(base){
+  return [50,100,200,300,400,500,600,700,800,900,950].map(s => [
+    s,
+    s < 500 ? mix(base, '#ffffff', (500-s)/520) : s === 500 ? base : mix(base, '#0d140f', (s-500)/540)
+  ]);
+}
+
+let toastTimer;
+function toast(msg){
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 2700);
+}
+
+function download(name, text, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+}
+
+const clean = t => t && Array.isArray(t.palette) && [...t.palette, t.bg, t.tx, t.ac].every(c => HEX.test(c))
+  ? {
+      name: String(t.name || 'Untitled'),
+      tag: String(t.tag || ''),
+      palette: t.palette.slice(0, 8),
+      bg: t.bg, tx: t.tx, ac: t.ac,
+      hf: FONTS.includes(t.hf) ? t.hf : 'Fraunces',
+      bf: FONTS.includes(t.bf) ? t.bf : 'Plus Jakarta Sans',
+      thumb: /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(t.thumb || '') ? t.thumb : '',
+      savedAt: t.savedAt || new Date().toISOString()
+    }
+  : null;
+
+let palette = ['#f5f2ea','#1f2b22','#3a7d44','#7ea862','#b56547','#d4a373'];
+let thumb = '';
+let activeRole = 'bg';
+function colorName(c){
+const list='White ffffff,Snow f5f5f0,Cream f5efdc,Beige d9c9a3,Sand c2a97f,Tan d4a373,Brown 7a4b2a,Coffee 4b3228,Terracotta b56547,Rust a0411f,Brick 9c3b32,Red d62828,Maroon 6b0f1a,Coral ff7f66,Pink ee7fb0,Blush f4c6cc,Orange f77f00,Amber e09f1f,Gold d4a017,Yellow f5d000,Butter f7e6a1,Lime 9ccc29,Leaf 6a994e,Green 2e8b47,Forest 2d5a34,Ink 1b261e,Olive 708238,Sage 9caf88,Mint a8e6c3,Teal 1a7f7a,Turquoise 2ec4b6,Sky 8ec5e8,Blue 2f6fd6,Navy 1b2a5c,Indigo 4b3fb0,Purple 7d4bc2,Plum 6d2e5b,Lavender b9a7e0,Grey 8a8a8a,Silver c8c8c8,Charcoal 2b2f33,Black 0b0b0b'.split(',').map(x=>x.split(' '))
+const v=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)),a=v(c.slice(1)),d=h=>Math.hypot(...v(h).map((n,i)=>(n-a[i])*[2,4,3][i]))
+return list.sort((x,y)=>d(x[1])-d(y[1]))[0][0]
+}
+let previewMode = 'landing';
+let lastSaved = null;
+let lib = [];
+try { lib = (JSON.parse(localStorage.getItem('themes')) || []).map(clean).filter(Boolean); } catch(e){}
+
+function store(){
+  try { localStorage.setItem('themes', JSON.stringify(lib)); updateCounts(); return true; }
+  catch(e){ toast('Storage full — download backup JSON now.'); return false; }
+}
+function updateCounts(){
+  const txt = `${lib.length} theme${lib.length === 1 ? '' : 's'}`;
+  if($('libCountBadge')) $('libCountBadge').textContent = txt;
+  if($('pubCountBadge')) $('pubCountBadge').textContent = txt;
+}
+
+// Smart contrast-safe muted color (never faint!)
+function safeMuted(bg, tx){
+  let m = mix(bg, tx, .72);
+  let t = .72;
+  while(ratio(bg, m) < 4.5 && t < 1){ t += .06; m = mix(bg, tx, t); }
+  return m;
+}
+
+function currentTheme(){
+  return {
+    name: ($('name').value || 'Untitled Theme').trim(),
+    tag: ($('tag').value || 'Nature').trim(),
+    palette: [...palette],
+    bg: $('bg').value, tx: $('tx').value, ac: $('ac').value,
+    hf: $('hf').value, bf: $('bf').value,
+    thumb,
+    savedAt: new Date().toISOString()
+  };
+}
+
+function generateAiTokens(t){
+  const sf = mix(t.bg, t.tx, .045);
+  const bd = mix(t.bg, t.tx, .16);
+  const mt = safeMuted(t.bg, t.tx);
+  const on = best(t.ac);
+  const crBgTx = ratio(t.bg, t.tx);
+  const crAcOn = ratio(t.ac, on);
+  const gf = `https://fonts.googleapis.com/css2?family=${t.hf.replace(/ /g,'+')}:wght@600;700&family=${t.bf.replace(/ /g,'+')}:wght@400;500;600;700&display=swap`;
+  return {
+    $schema: 'https://design-tokens.org/ai-theme-spec/v1',
+    name: t.name,
+    category: t.tag || 'General',
+    createdWith: `${APP_CONFIG.developer.brand} by ${APP_CONFIG.developer.name}`,
+    updatedAt: t.savedAt,
+    aiInstructions: [
+      'Use ONLY these exact colors and fonts when building the website.',
+      'Apply --bg to page background, --surface to cards, --border to 1px dividers.',
+      'Use --text for primary text, --muted for secondary text (verified readable contrast), --accent for CTAs and highlights, --on-accent for text inside buttons.',
+      `Set headings to "${t.hf}" and body text to "${t.bf}". Load the Google Fonts URL below.`
+    ],
+    colors: {
+      background: { hex: t.bg, oklch: toOklch(t.bg).str },
+      surface:    { hex: sf,   oklch: toOklch(sf).str },
+      border:     { hex: bd,   oklch: toOklch(bd).str },
+      text:       { hex: t.tx, oklch: toOklch(t.tx).str },
+      mutedText:  { hex: mt,   oklch: toOklch(mt).str },
+      accent:     { hex: t.ac, oklch: toOklch(t.ac).str },
+      onAccent:   { hex: on,   oklch: toOklch(on).str },
+      palette: t.palette
+    },
+    accentScale: Object.fromEntries(buildScale(t.ac)),
+    typography: { headingFont: t.hf, bodyFont: t.bf, googleFontsUrl: gf },
+    contrast: {
+      bgToText: `${crBgTx.toFixed(2)}:1 (${crBgTx>=7?'AAA':crBgTx>=4.5?'AA':'LOW'})`,
+      accentToOn: `${crAcOn.toFixed(2)}:1 (${crAcOn>=7?'AAA':crAcOn>=4.5?'AA':'LOW'})`
+    }
+  };
+}
+
+function generateAiMarkdown(t){
+  const tok = generateAiTokens(t), c = tok.colors;
+  const scaleLines = Object.entries(tok.accentScale).map(([k,v]) => `  --accent-${k}: ${v};`).join('\n');
+  return `# AI Website Design Spec — ${t.name}
+> Generated by ${tok.createdWith} | Category: ${t.category} | ${t.savedAt.slice(0,10)}
+
+## Instructions for Any AI (ChatGPT, Claude, Gemini, Cursor, v0, Bolt)
+Use these exact colors and fonts to build the website:
+1. Background: \`${c.background.hex}\`, Surface/Cards: \`${c.surface.hex}\`, Border: \`${c.border.hex}\`.
+2. Text: \`${c.text.hex}\`, Muted text: \`${c.mutedText.hex}\`.
+3. Accent / CTA: \`${c.accent.hex}\`, Text on accent: \`${c.onAccent.hex}\`.
+4. Headings: \`${t.hf}\`, Body: \`${t.bf}\`.
+5. Contrast: BG/Text = **${tok.contrast.bgToText}**, Accent/On-Accent = **${tok.contrast.accentToOn}**.
+
+## Google Fonts
+\`\`\`html
+<link rel="stylesheet" href="${tok.typography.googleFontsUrl}">
+\`\`\`
+
+## CSS Variables
+\`\`\`css
+:root {
+  --bg: ${c.background.hex};
+  --surface: ${c.surface.hex};
+  --border: ${c.border.hex};
+  --text: ${c.text.hex};
+  --muted: ${c.mutedText.hex};
+  --accent: ${c.accent.hex};
+  --on-accent: ${c.onAccent.hex};
+  --font-heading: '${t.hf}', Georgia, serif;
+  --font-body: '${t.bf}', system-ui, sans-serif;
+${scaleLines}
+}
+\`\`\`
+
+## Source Palette
+${t.palette.map(x => `- \`${x}\` (${toOklch(x).str})`).join('\n')}
+`;
+}
+
+// SMART ANTI-MUDDY autoRoles: ensures crisp bg, readable ink, vivid accent!
+function autoRoles(){
+  const sorted = [...palette].sort((a,b) => lum(a) - lum(b));
+  const lightest = sorted[sorted.length - 1];
+  const darkest = sorted[0];
+  // Prefer a bright airy background if available (avoid muddy mid-brown canvas!)
+  let bg = lum(lightest) >= .62 ? lightest : mix(lightest, '#f7f4ec', .55);
+  let tx = ratio(bg, darkest) >= 6 ? darkest : '#18211a';
+  // If user's photo is overwhelmingly dark & moody with high contrast, keep crisp dark surface
+  if(lum(lightest) < .28){ bg = mix(darkest, '#0f1511', .35); tx = '#f3f1eb'; }
+  // Accent = most vivid / saturated color that is distinct from bg and tx
+  const cands = palette.filter(c => c !== bg && c !== tx);
+  const ac = cands.sort((a,b) => sat(b) - sat(a))[0] || '#3a7d44';
+  $('bg').value = bg;
+  $('tx').value = tx;
+  $('ac').value = ac;
+}
+
+function tint(c){
+  const s = document.documentElement.style;
+  s.setProperty('--app', c);
+  s.setProperty('--appon', best(c));
+}
+
+function contrastBadge(r){
+  if(r >= 7) return `<span class="badge ok">AAA</span>`;
+  if(r >= 4.5) return `<span class="badge ok">AA</span>`;
+  if(r >= 3) return `<span class="badge warn">AA-Lg</span>`;
+  return `<span class="badge bad">LOW</span>`;
+}
+
+function renderPreview(bg, tx, ac){
+  const sf = mix(bg, tx, .045);
+  const bd = mix(bg, tx, .16);
+  const mt = safeMuted(bg, tx);
+  const on = best(ac);
+  const s = $('site').style;
+  s.setProperty('--bg', bg); s.setProperty('--tx', tx); s.setProperty('--ac', ac);
+  s.setProperty('--sf', sf); s.setProperty('--bd', bd); s.setProperty('--mt', mt); s.setProperty('--on', on);
+  s.setProperty('--hf', `'${$('hf').value}', Georgia, serif`);
+  s.setProperty('--bf', `'${$('bf').value}', system-ui, sans-serif`);
+
+  const nav = `<div class="pv-nav"><b>Khaled</b><div class="links"><span>Journal</span><span>Gallery</span><span>About</span></div><button class="pv-btn">Explore</button></div>`;
+
+  if(previewMode === 'landing'){
+    $('site').innerHTML = `${nav}
+      <div class="pv-hero">
+        <span class="pv-pill" style="margin-bottom:14px">Field Notes</span>
+        <h3>Morning light filtered through old canopy trees.</h3>
+        <p>This is how your real website feels with this palette. Body text, muted captions, buttons, and cards all stay crisp and readable.</p>
+        <div class="row"><button class="pv-btn">See the gallery</button><button class="pv-btn ghost">Read story</button></div>
+      </div>
+      <div class="pv-cards2">
+        <div class="pv-card"><div class="k">01 / Morning</div><div class="v" style="font-size:18px">Soft Mist</div><p style="margin:6px 0 0;font-size:13.5px;color:var(--mt)">Airy daylight tones tuned for calm editorial reading.</p></div>
+        <div class="pv-card"><div class="k">02 / Canopy</div><div class="v" style="font-size:18px">Deep Moss</div><p style="margin:6px 0 0;font-size:13.5px;color:var(--mt)">Grounded botanical greens guiding primary actions.</p></div>
+        <div class="pv-card"><div class="k">03 / Evening</div><div class="v" style="font-size:18px">Warm Bark</div><p style="margin:6px 0 0;font-size:13.5px;color:var(--mt)">Natural warmth keeping cards distinct from canvas.</p></div>
+      </div>`;
+  } else if(previewMode === 'dash'){
+    $('site').innerHTML = `${nav}
+      <div class="pv-dash">
+        <div class="pv-side">
+          <div class="act">Overview</div><div>Saved Themes</div><div>Color Tokens</div><div>Backups</div><div>Settings</div>
+        </div>
+        <div>
+          <div class="pv-kpis">
+            <div class="pv-card"><div class="k">Palettes</div><div class="v">${lib.length || 12}</div><span class="pv-pill">Active</span></div>
+            <div class="pv-card"><div class="k">Contrast</div><div class="v">${ratio(bg,tx).toFixed(1)}:1</div><span class="pv-pill">${ratio(bg,tx)>=4.5?'Readable':'Check'}</span></div>
+            <div class="pv-card"><div class="k">Fonts</div><div class="v" style="font-size:16px">2 Loaded</div><span class="pv-pill">Ready</span></div>
+          </div>
+          <div class="pv-card">
+            <div class="k">Usage Rhythm</div>
+            <div class="pv-bars"><i style="height:42%"></i><i style="height:68%"></i><i style="height:54%"></i><i style="height:86%"></i><i style="height:64%"></i><i style="height:94%"></i><i style="height:76%"></i><i style="height:88%"></i></div>
+          </div>
+          <div class="pv-card" style="margin-top:12px">
+            <div class="k">Tokens</div>
+            <div class="table-scroll">
+              <table class="pv-table">
+                <thead><tr><th>Role</th><th>Value</th><th>Contrast</th></tr></thead>
+                <tbody>
+                  <tr><td>Background</td><td class="mono">${bg.toUpperCase()}</td><td><span class="pv-pill">Base</span></td></tr>
+                  <tr><td>Text Ink</td><td class="mono">${tx.toUpperCase()}</td><td>${ratio(bg,tx).toFixed(1)}:1</td></tr>
+                  <tr><td>Accent</td><td class="mono">${ac.toUpperCase()}</td><td>${ratio(ac,on).toFixed(1)}:1</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  } else {
+    $('site').innerHTML = `${nav}
+      <div style="margin-top:16px;display:grid;gap:12px">
+        <div class="pv-card">
+          <div class="k" style="margin-bottom:10px">Buttons &amp; Pills</div>
+          <div class="row"><button class="pv-btn">Primary CTA</button><button class="pv-btn ghost">Secondary</button><span class="pv-pill">Featured</span></div>
+        </div>
+        <div class="pv-card">
+          <div class="k" style="margin-bottom:8px">Form Inputs</div>
+          <div class="grid2"><input class="pv-input" value="Khaled Studio" readonly><input class="pv-input" value="theme@chromalab.local" readonly></div>
+        </div>
+        <div class="pv-code">:root {\n  --bg: ${bg};\n  --surface: ${sf};\n  --text: ${tx};\n  --muted: ${mt};\n  --accent: ${ac};\n  --on-accent: ${on};\n}</div>
+      </div>`;
+  }
+}
+
+function render(){
+  const swEl = $('swatches');
+  if(swEl.dataset.p !== '' + palette){
+    swEl.dataset.p = '' + palette;
+    swEl.innerHTML = palette.map((c,i) =>
+      `<button class="sw" type="button" data-c="${c}" style="animation-delay:${i*45}ms">
+        <span class="chip" style="background:${c}"></span>
+        <span class="hex" title="${c}">${colorName(c)}</span>
+        
+      </button>`
+    ).join('');
+  }
+  const bg = $('bg').value, tx = $('tx').value, ac = $('ac').value;
+  $('bgVal').textContent = colorName(bg);
+  $('txVal').textContent = colorName(tx);
+  $('acVal').textContent = colorName(ac);
+  tint(ac);
+
+  const sf = mix(bg, tx, .045), on = best(ac);
+  const r1 = ratio(bg, tx), r2 = ratio(sf, tx), r3 = ratio(ac, on);
+  $('matrix').innerHTML = `
+    <div class="m-cell"><div class="top-m"><span>BG/TX</span>${contrastBadge(r1)}</div><div class="ratio">${r1.toFixed(1)}:1</div></div>
+    <div class="m-cell"><div class="top-m"><span>SF/TX</span>${contrastBadge(r2)}</div><div class="ratio">${r2.toFixed(1)}:1</div></div>
+    <div class="m-cell"><div class="top-m"><span>AC/ON</span>${contrastBadge(r3)}</div><div class="ratio">${r3.toFixed(1)}:1</div></div>
+  `;
+  $('scale').innerHTML = buildScale(ac).map(([step, col]) =>
+    `<button type="button" data-copy="${col}" style="background:${col};color:${best(col)}" title="${step}: ${col}">${step}</button>`
+  ).join('');
+
+  renderPreview(bg, tx, ac);
+  $('aiPreview').textContent = generateAiMarkdown(currentTheme());
+}
+
+// BALANCED K-MEANS++ (avoids muddy brown tree-image dominance!)
+function dist2(a,b){ return (a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2; }
+function extractBalancedPalette(pixels){
+  if(!pixels.length) return [];
+  const k = 10; // oversample first, then curate 6 balanced tones
+  const centers = [pixels[Math.floor(Math.random()*pixels.length)].slice()];
+  while(centers.length < Math.min(k, pixels.length)){
+    const dists = pixels.map(p => Math.min(...centers.map(c => dist2(p,c))));
+    const sum = dists.reduce((a,b) => a+b, 0);
+    if(!sum) break;
+    let r = Math.random()*sum, idx = 0;
+    for(; idx < dists.length-1; idx++){ r -= dists[idx]; if(r <= 0) break; }
+    centers.push(pixels[idx].slice());
+  }
+  for(let iter = 0; iter < 7; iter++){
+    const cl = centers.map(() => [0,0,0,0]);
+    for(const p of pixels){
+      let bi = 0, bd = Infinity;
+      for(let i = 0; i < centers.length; i++){
+        const d = dist2(p, centers[i]); if(d < bd){ bd = d; bi = i; }
+      }
+      cl[bi][0]+=p[0]; cl[bi][1]+=p[1]; cl[bi][2]+=p[2]; cl[bi][3]++;
+    }
+    for(let i = 0; i < centers.length; i++){
+      if(cl[i][3] > 0) centers[i] = [cl[i][0]/cl[i][3], cl[i][1]/cl[i][3], cl[i][2]/cl[i][3]];
+    }
+  }
+  const cands = centers.map(c => hex(c)).filter((v,i,a) => a.indexOf(v) === i);
+  // Pick 1 crisp lightest, 1 deep darkest, 2 most vibrant distinct hues, then fill remaining by distance
+  const byLum = [...cands].sort((a,b) => lum(a) - lum(b));
+  const picked = [];
+  const addIfDistinct = c => {
+    if(!c || picked.includes(c)) return;
+    const rc = rgb(c);
+    if(picked.every(p => Math.hypot(...rgb(p).map((n,i) => n-rc[i])) > 42)) picked.push(c);
+  };
+  addIfDistinct(byLum[byLum.length - 1]); // lightest (sky / highlight)
+  addIfDistinct(byLum[0]); // darkest (deep bark / shadow)
+  [...cands].sort((a,b) => sat(b) - sat(a)).slice(0, 4).forEach(addIfDistinct); // vivid leaves / accents
+  cands.forEach(c => { if(picked.length < 6) addIfDistinct(c); });
+  if(picked.length < 6) cands.forEach(c => { if(picked.length < 6 && !picked.includes(c)) picked.push(c); });
+  return picked.slice(0, 6);
+}
+
+function handleImageFile(file){
+  if(!file || !file.type.startsWith('image/')) return toast('Choose a valid PNG, JPG, or WebP image.');
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    const cv = $('pickCanvas'), scale = Math.min(1, 380 / img.width);
+    cv.width = Math.max(1, Math.round(img.width * scale));
+    cv.height = Math.max(1, Math.round(img.height * scale));
+    const ctx = cv.getContext('2d', {willReadFrequently:true});
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    const data = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    const stride = Math.max(4, Math.floor((data.length / 4) / 2400) * 4);
+    const pixels = [];
+    for(let i = 0; i < data.length; i += stride){
+      if(data[i+3] < 128) continue;
+      pixels.push([data[i], data[i+1], data[i+2]]);
+    }
+    const picked = extractBalancedPalette(pixels);
+    if(!picked.length){ URL.revokeObjectURL(url); return toast('No visible colors in that image.'); }
+    palette = picked;
+    const tc = document.createElement('canvas'), tk = 180 / Math.max(img.width, img.height);
+    tc.width = Math.max(1, Math.round(img.width * tk));
+    tc.height = Math.max(1, Math.round(img.height * tk));
+    tc.getContext('2d').drawImage(img, 0, 0, tc.width, tc.height);
+    thumb = tc.toDataURL('image/jpeg', .72);
+    $('dzPreview').classList.add('on');
+    $('dzInfo').textContent = `${img.width}×${img.height}px · Tap photo (${activeRole.toUpperCase()})`;
+    URL.revokeObjectURL(url);
+    autoRoles(); $('swatches').dataset.p = ''; render();
+    toast(`Extracted ${palette.length} balanced colors.`);
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('Could not read that image.'); };
+  img.src = url;
+}
+
+const dz = $('dropzone');
+['dragenter','dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('drag'); }));
+['dragleave','drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('drag'); }));
+dz.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if(f) handleImageFile(f); });
+$('file').onchange = e => { if(e.target.files[0]) handleImageFile(e.target.files[0]); };
+$('clearImg').onclick = () => { thumb = ''; $('file').value = ''; $('dzPreview').classList.remove('on'); toast('Image cleared.'); };
+window.addEventListener('paste', e => {
+  const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/'));
+  if(item){ handleImageFile(item.getAsFile()); location.hash = 'studio'; }
+});
+$('pickCanvas').onclick = e => {
+  const cv = e.currentTarget, r = cv.getBoundingClientRect();
+  const x = Math.floor((e.clientX - r.left) * (cv.width / r.width));
+  const y = Math.floor((e.clientY - r.top) * (cv.height / r.height));
+  const d = cv.getContext('2d').getImageData(x, y, 1, 1).data;
+  const c = hex([d[0], d[1], d[2]]);
+  $(activeRole).value = c; render();
+  toast(`Sampled ${c.toUpperCase()} -> ${activeRole.toUpperCase()}`);
+};
+
+$('roleSeg').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  activeRole = b.dataset.role;
+  [...$('roleSeg').children].forEach(x => x.classList.toggle('on', x === b));
+  if($('dzPreview').classList.contains('on')) $('dzInfo').textContent = `Tap photo (${activeRole.toUpperCase()})`;
+};
+$('swatches').onclick = e => {
+  const b = e.target.closest('.sw'); if(!b) return;
+  $(activeRole).value = b.dataset.c; render();
+};
+$('scale').onclick = async e => {
+  const b = e.target.closest('button'); if(!b) return;
+  copyText(b.dataset.copy, `Copied ${b.dataset.copy}`);
+};
+$('pvTabs').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  previewMode = b.dataset.pv;
+  [...$('pvTabs').children].forEach(x => x.classList.toggle('on', x === b));
+  render();
+};
+['bg','tx','ac','hf','bf'].forEach(id => $(id).oninput = render);
+
+$('usePaste').onclick = () => {
+  const m = $('paste').value.match(/#?[0-9a-f]{6}\b/gi);
+  if(!m) return toast('Paste at least one 6-digit HEX code.');
+  palette = [...new Set(m.map(c => '#' + c.replace('#','').toLowerCase()))].slice(0, 8);
+  thumb = ''; $('dzPreview').classList.remove('on');
+  autoRoles(); $('swatches').dataset.p = ''; render();
+  toast(`Loaded ${palette.length} HEX colors.`);
+};
+$('shuffle').onclick = () => {
+  const bg = pick(palette);
+  const top = [...palette].sort((a,b) => ratio(bg,b) - ratio(bg,a))[0];
+  $('bg').value = bg;
+  $('tx').value = ratio(bg,top) >= 4.5 ? top : best(bg);
+  $('ac').value = pick(palette.filter(c => c !== bg)) || '#3a7d44';
+  $('hf').value = pick(FONTS.slice(0, 6));
+  $('bf').value = pick(['Plus Jakarta Sans','Inter','Poppins','Nunito']);
+  render();
+};
+$('invertMode').onclick = () => {
+  const dark = lum($('bg').value) < .4;
+  $('bg').value = dark ? '#f5f2ea' : '#18211b';
+  $('tx').value = dark ? '#1b261e' : '#f2efe7';
+  render();
+  toast(dark ? 'Switched to Light Mode.' : 'Switched to Dark Mode.');
+};
+$('autoFix').onclick = () => {
+  const bg = $('bg').value, target = lum(bg) < .45 ? '#f5f2ea' : '#141c16';
+  let tx = $('tx').value, t = 0;
+  while(ratio(bg, tx) < 4.5 && t < 1){ t += .08; tx = mix($('tx').value, target, t); }
+  $('tx').value = tx; render();
+  toast(`Adjusted text contrast to ${ratio(bg,tx).toFixed(1)}:1.`);
+};
+
+async function copyText(text, label){
+  try { await navigator.clipboard.writeText(text); toast(label); }
+  catch(e){ toast('Clipboard blocked — copy from the preview box.'); }
+}
+$('copyCss').onclick = () => {
+  const t = currentTheme(), c = generateAiTokens(t).colors;
+  copyText(`:root{--bg:${c.background.hex};--surface:${c.surface.hex};--border:${c.border.hex};--text:${c.text.hex};--muted:${c.mutedText.hex};--accent:${c.accent.hex};--on-accent:${c.onAccent.hex};--font-heading:'${t.hf}',serif;--font-body:'${t.bf}',sans-serif;}`, 'CSS copied.');
+};
+$('copyTw').onclick = () => {
+  const t = currentTheme(), c = generateAiTokens(t).colors;
+  copyText(`@theme {\n  --color-bg: ${c.background.hex};\n  --color-surface: ${c.surface.hex};\n  --color-border: ${c.border.hex};\n  --color-text: ${c.text.hex};\n  --color-muted: ${c.mutedText.hex};\n  --color-accent: ${c.accent.hex};\n  --color-on-accent: ${c.onAccent.hex};\n  --font-heading: '${t.hf}', serif;\n  --font-sans: '${t.bf}', sans-serif;\n}`, 'Tailwind v4 @theme copied.');
+};
+$('copyAiTop').onclick = () => copyText(generateAiMarkdown(currentTheme()), 'AI prompt copied.');
+$('copySpecBox').onclick = () => copyText($('aiPreview').textContent, 'AI spec copied.');
+$('copyAiCard').onclick = () => copyText(generateAiMarkdown(lastSaved || currentTheme()), 'AI prompt copied.');
+$('dlAiMd').onclick = () => { const t = lastSaved || currentTheme(); download(`${slug(t.name)}-ai-design-spec.md`, generateAiMarkdown(t), 'text/markdown'); };
+$('dlAiJson').onclick = () => { const t = lastSaved || currentTheme(); download(`${slug(t.name)}-ai-tokens.json`, JSON.stringify(generateAiTokens(t), null, 2), 'application/json'); };
+
+// SAVE (does NOT force download unless checkbox is ticked!)
+function saveCurrentTheme(){
+  const t = currentTheme();
+  lib.unshift(t); lastSaved = t;
+  if(store()){
+    $('status').textContent = `Saved "${t.name}". Use buttons below to download AI spec anytime.`;
+    $('saveCard').classList.add('on');
+    renderLib();
+    burstLeaves();
+    if($('autoAiDl').checked){
+      download(`${slug(t.name)}-ai-design-spec.md`, generateAiMarkdown(t), 'text/markdown');
+      toast(`Saved & downloaded ${slug(t.name)}-ai-design-spec.md`);
+    } else {
+      toast(`Saved "${t.name}" to Library.`);
+    }
+  }
+}
+$('save').onclick = saveCurrentTheme;
+
+// LIBRARY
+function renderLib(){
+  updateCounts();
+  const q = ($('libSearch').value || '').toLowerCase().trim();
+  const list = lib.map((t,i) => ({t,i})).filter(({t}) => !q || t.name.toLowerCase().includes(q) || t.tag.toLowerCase().includes(q));
+  $('lib').innerHTML = list.length ? list.map(({t,i}) => `
+    <div class="item">
+      ${t.thumb ? `<img src="${t.thumb}" alt="">` : ''}
+      <div class="item-meta">
+        <div><b>${esc(t.name)}</b><div class="mono dim" style="font-size:10.5px;margin-top:2px">${esc(t.hf)} / ${esc(t.bf)}</div></div>
+        <span class="tag-chip">${esc(t.tag || 'Theme')}</span>
+      </div>
+      <div class="strip">${t.palette.map(c => `<i style="background:${c}"></i>`).join('')}</div>
+      <div class="row" style="gap:6px">
+        <button class="btn-sm btn-primary" data-load="${i}">Load</button>
+        <button class="btn-sm" data-aimd="${i}">AI .md</button>
+        <button class="btn-sm btn-ghost" data-aicopy="${i}">Copy AI</button>
+        <button class="btn-sm btn-ghost" data-del="${i}" style="margin-left:auto">Delete</button>
+      </div>
+    </div>`).join('')
+    : `<div class="panel muted" style="grid-column:1/-1">No saved themes yet. Create and save one in Studio.</div>`;
+}
+$('libSearch').oninput = renderLib;
+$('lib').onclick = e => {
+  const {load, del, aimd, aicopy} = e.target.dataset;
+  if(load !== undefined){
+    const t = lib[load];
+    palette = [...t.palette]; thumb = t.thumb;
+    ['bg','tx','ac','hf','bf','name','tag'].forEach(k => $(k).value = t[k]);
+    $('swatches').dataset.p = ''; render(); location.hash = 'studio';
+    toast(`Loaded "${t.name}"`);
+  }
+  if(aimd !== undefined){
+    download(`${slug(lib[aimd].name)}-ai-design-spec.md`, generateAiMarkdown(lib[aimd]), 'text/markdown');
+  }
+  if(aicopy !== undefined) copyText(generateAiMarkdown(lib[aicopy]), 'AI prompt copied.');
+  if(del !== undefined){
+    if(!e.target.dataset.sure){ e.target.dataset.sure = 1; e.target.textContent = 'Confirm?'; return; }
+    lib.splice(del, 1); store(); renderLib(); toast('Theme deleted.');
+  }
+};
+$('lib').onpointermove = e => {
+  if(reducedMotion) return;
+  const c = e.target.closest('.item'); if(!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.transform = `perspective(700px) rotateY(${(e.clientX-r.left-r.width/2)/18}deg) rotateX(${(r.top+r.height/2-e.clientY)/22}deg)`;
+};
+$('lib').onpointerout = e => {
+  const c = e.target.closest('.item');
+  if(c && !c.contains(e.relatedTarget)) c.style.transform = '';
+};
+
+// MEANINGS
+let activeMeanCat = 'All';
+const meanCats = ['All', ...new Set(COLOR_MEANINGS.map(m => m.cat))];
+function renderMeanings(){
+  $('meanFilters').innerHTML = meanCats.map(c =>
+    `<button type="button" class="pill-filter ${c===activeMeanCat?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`
+  ).join('');
+  const items = COLOR_MEANINGS.filter(m => activeMeanCat === 'All' || m.cat === activeMeanCat);
+  $('bands').innerHTML = items.map(m => {
+    const fg = best(m.hex);
+    return `<div class="m-card">
+      <div class="m-swatch" style="background:${m.hex};color:${fg}">
+        <div class="row between"><span class="cname">${esc(m.name)}</span><span style="font-size:11px;opacity:.9">${esc(m.cat)}</span></div>
+        <div class="row between" style="font-size:11px;opacity:.95"><span>${m.hex.toUpperCase()}</span><span>${toOklch(m.hex).str}</span></div>
+      </div>
+      <div class="m-body">
+        <p>${esc(m.mood)}</p>
+        <div class="m-works">${m.works.map(w => `<span>${esc(w)}</span>`).join('')}</div>
+        <div class="m-foot">
+          <span class="mono dim" style="font-size:10.5px">On linen: ${ratio('#f5f2ea', m.hex).toFixed(1)}:1</span>
+          <button class="btn-sm btn-primary" data-try="${m.hex}" data-mname="${esc(m.name)}" data-mtag="${esc(m.cat)}">Try in Studio</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+$('meanFilters').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  activeMeanCat = b.dataset.cat; renderMeanings();
+};
+$('bands').onclick = e => {
+  const b = e.target.closest('button[data-try]'); if(!b) return;
+  const c = b.dataset.try;
+  palette = ['#f5f2ea','#1b261e', c, mix(c,'#ffffff',.48), mix(c,'#111812',.42), mix(c,'#e9e2d2',.55)];
+  thumb = ''; $('dzPreview').classList.remove('on');
+  $('name').value = b.dataset.mname; $('tag').value = b.dataset.mtag;
+  $('bg').value = '#f5f2ea'; $('tx').value = '#1b261e'; $('ac').value = c;
+  $('swatches').dataset.p = ''; render(); location.hash = 'studio';
+  toast(`Applied ${b.dataset.mname}.`);
+};
+
+// DRIVE BACKUP
+function getDriveLink(){
+  try { return localStorage.getItem('driveLink') || APP_CONFIG.driveLink || ''; }
+  catch(e){ return APP_CONFIG.driveLink || ''; }
+}
+function renderDrive(){
+  const link = getDriveLink().trim(), valid = /^https?:\/\//i.test(link);
+  $('driveInput').value = link;
+  $('openDriveBtn').href = valid ? link : '#';
+  $('openDriveBtn').style.opacity = valid ? '1' : '.45';
+  $('openDriveBtn').style.pointerEvents = valid ? 'auto' : 'none';
+  $('driveBadge').textContent = valid ? 'Link Saved' : 'Not configured';
+  $('driveBadge').className = 'badge ' + (valid ? 'ok' : 'warn');
+  $('configSnippet').textContent =
+`const APP_CONFIG = {
+  driveLink: '${link || 'https://drive.google.com/drive/folders/YOUR_FOLDER_ID'}',
+  developer: {
+    name: '${APP_CONFIG.developer.name}',
+    role: '${APP_CONFIG.developer.role}',
+    brand: '${APP_CONFIG.developer.brand}',
+    year: '${APP_CONFIG.developer.year}'
+  }
+};`;
+}
+$('saveDriveLink').onclick = () => {
+  const v = $('driveInput').value.trim();
+  if(v && !/^https?:\/\//i.test(v)) return toast('Enter a valid https:// Google Drive URL.');
+  try { localStorage.setItem('driveLink', v); } catch(e){}
+  renderDrive();
+  $('driveStatus').textContent = v ? 'Saved locally. Remember to upload library.json manually.' : 'Link cleared.';
+  toast(v ? 'Drive link saved.' : 'Link cleared.');
+};
+$('copyDriveLink').onclick = () => {
+  const l = getDriveLink().trim();
+  if(!l) return toast('No Drive link saved yet.');
+  copyText(l, 'Drive link copied.');
+};
+const doBackup = () => { download('chromalab-library.json', JSON.stringify(lib, null, 2), 'application/json'); toast('Downloaded chromalab-library.json'); };
+$('backup').onclick = doBackup;
+$('exportLibJson').onclick = doBackup;
+$('backupAiAll').onclick = () => {
+  if(!lib.length) return toast('Save a theme first.');
+  download('chromalab-all-ai-tokens.json', JSON.stringify(lib.map(generateAiTokens), null, 2), 'application/json');
+};
+async function restoreFile(file){
+  if(!file) return;
+  try {
+    const arr = JSON.parse(await file.text());
+    const add = (Array.isArray(arr) ? arr : []).map(clean).filter(Boolean);
+    const have = new Set(lib.map(t => `${t.name}|${t.bg}|${t.tx}|${t.ac}`));
+    const fresh = add.filter(t => !have.has(`${t.name}|${t.bg}|${t.tx}|${t.ac}`));
+    lib.push(...fresh); store(); renderLib();
+    toast(`Restored ${fresh.length} theme${fresh.length===1?'':'s'}.`);
+  } catch(e){ toast('Not a valid JSON backup file.'); }
+}
+$('restore').onchange = e => restoreFile(e.target.files[0]);
+const rDrop = $('restoreDrop');
+['dragenter','dragover'].forEach(ev => rDrop.addEventListener(ev, e => { e.preventDefault(); rDrop.classList.add('drag'); }));
+['dragleave','drop'].forEach(ev => rDrop.addEventListener(ev, e => { e.preventDefault(); rDrop.classList.remove('drag'); }));
+rDrop.addEventListener('drop', e => restoreFile(e.dataTransfer.files[0]));
+
+// DEVELOPER INFO (i)
+function renderInfo(){
+  const d = APP_CONFIG.developer;
+  $('devAvatar').textContent = (d.name || 'K').trim().slice(0,2).toUpperCase();
+  $('devName').textContent = d.name || 'Developer';
+  $('devRole').textContent = d.role || 'Creator';
+  $('devVer').textContent = d.version || 'v2.1.0';
+  $('devBio').textContent = d.bio || '';
+  $('devBrand').textContent = d.brand || 'ChromaLab';
+  $('devYear').textContent = d.year || '2026';
+  $('devLoc').textContent = d.location || 'Not set';
+  const links = [
+    {t:'Email', v:d.email, h:d.email ? `mailto:${d.email}` : ''},
+    {t:'GitHub', v:d.github, h:d.github},
+    {t:'Website', v:d.website, h:d.website},
+    {t:'X / Twitter', v:d.x, h:d.x}
+  ];
+  $('devLinks').innerHTML = links.map(l =>
+    l.h
+      ? `<a class="link-card" href="${esc(l.h)}" target="_blank" rel="noopener"><span class="lt">${l.t}</span><span class="lv">${esc(l.v)}</span></a>`
+      : `<div class="link-card" style="opacity:.6"><span class="lt">${l.t}</span><span class="lv">Set in APP_CONFIG</span></div>`
+  ).join('');
+  $('devCodeBox').textContent = `developer: ${JSON.stringify(d, null, 2)}`;
+}
+$('copyDevCode').onclick = () => copyText($('devCodeBox').textContent, 'Config snippet copied.');
+
+// FALLING LEAVES CANVAS (respects OS prefers-reduced-motion automatically; no toggle button)
+const sky = $('sky'), g = sky.getContext('2d');
+const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W = 0, H = 0, wind = 0, leaves = [];
+const resize = () => { W = sky.width = innerWidth; H = sky.height = innerHeight; };
+const makeLeaf = (x, y, burst) => ({
+  x, y, burst,
+  r: 6 + Math.random() * 11,
+  a: Math.random() * 6.28,
+  s: .28 + Math.random() * .85,
+  c: Math.floor(Math.random() * 99),
+  vx: burst ? (Math.random() - .5) * 11 : 0,
+  vy: burst ? -Math.random() * 12 : 0,
+  alpha: burst ? .85 : .28 + Math.random() * .25
+});
+function burstLeaves(){
+  if(reducedMotion) return;
+  for(let i = 0; i < 65; i++) leaves.push(makeLeaf(W / 2, H * .75, true));
+}
+resize();
+window.addEventListener('resize', resize);
+window.addEventListener('pointermove', e => { wind = (e.clientX / Math.max(1, W) - .5) * 2.4; });
+for(let i = 0; i < 38; i++) leaves.push(makeLeaf(Math.random() * W, Math.random() * H, false));
+function drawSky(){
+  g.clearRect(0, 0, W, H);
+  const onHome = $('home').classList.contains('on');
+  leaves = leaves.filter(l => !l.burst || l.y < H + 40);
+  if(!reducedMotion){
+    for(const l of leaves){
+      l.a += .016 * l.s;
+      l.x += Math.sin(l.a) * .7 + l.vx + (l.burst ? 0 : wind * l.s * .6);
+      l.y += l.s * .9 + l.vy;
+      if(l.burst){ l.vy += .22; l.vx *= .985; }
+      else { if(l.y > H + 20) l.y = -20; l.x = (l.x + W) % W; }
+      if(!onHome && !l.burst) continue;
+      g.save();
+      g.globalAlpha = l.alpha;
+      g.translate(l.x, l.y);
+      g.rotate(l.a);
+      g.fillStyle = palette[l.c % palette.length];
+      g.beginPath();
+      g.moveTo(-l.r, 0);
+      g.quadraticCurveTo(0, -l.r * .9, l.r, 0);
+      g.quadraticCurveTo(0, l.r * .9, -l.r, 0);
+      g.fill();
+      g.restore();
+    }
+  }
+  requestAnimationFrame(drawSky);
+}
+
+// ROUTER
+function route(){
+  const h = location.hash.slice(1);
+  const id = ['studio','library','meanings','drive','info'].includes(h) ? h : 'home';
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === id));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('on', a.hash === '#' + id));
+  $('infoNav').classList.toggle('on', id === 'info');
+  scrollTo(0, 0);
+}
+window.onhashchange = route;
+
+// COMMAND PALETTE
+const CMDS = [
+  {label:'Open Studio', sub:'route', run:() => location.hash = 'studio'},
+  {label:'Open Library', sub:'route', run:() => location.hash = 'library'},
+  {label:'Open Color Meanings', sub:'route', run:() => location.hash = 'meanings'},
+  {label:'Open Drive Backup', sub:'route', run:() => location.hash = 'drive'},
+  {label:'Open Developer Info (i)', sub:'route', run:() => location.hash = 'info'},
+  {label:'Surprise Me (Randomize)', sub:'R', run:() => { location.hash = 'studio'; $('shuffle').click(); }},
+  {label:'Auto-Fix Contrast (AA)', sub:'action', run:() => { location.hash = 'studio'; $('autoFix').click(); }},
+  {label:'Copy AI Prompt', sub:'export', run:() => $('copyAiTop').click()},
+  {label:'Download AI Spec (.md)', sub:'export', run:() => $('dlAiMd').click()},
+  {label:'Save Current Theme', sub:'Ctrl+S', run:() => saveCurrentTheme()}
+];
+function renderCmds(q = ''){
+  const fl = CMDS.filter(c => c.label.toLowerCase().includes(q.toLowerCase()));
+  $('cmdList').innerHTML = fl.map(c => `<button class="cmd-item" type="button" data-i="${CMDS.indexOf(c)}"><span>${c.label}</span><span class="sub">${c.sub}</span></button>`).join('');
+}
+function openCmd(){ $('cmdBackdrop').classList.add('on'); $('cmdInput').value = ''; renderCmds(); $('cmdInput').focus(); }
+function closeCmd(){ $('cmdBackdrop').classList.remove('on'); }
+$('openCmd').onclick = openCmd;
+$('cmdBackdrop').onclick = e => { if(e.target === $('cmdBackdrop')) closeCmd(); };
+$('cmdInput').oninput = e => renderCmds(e.target.value);
+$('cmdList').onclick = e => {
+  const b = e.target.closest('button[data-i]'); if(!b) return;
+  closeCmd(); CMDS[b.dataset.i].run();
+};
+window.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); openCmd(); return; }
+  if(e.key === 'Escape'){ closeCmd(); return; }
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); saveCurrentTheme(); return; }
+  const tag = (e.target.tagName || '').toLowerCase();
+  if(['input','textarea','select'].includes(tag)) return;
+  if(e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey && location.hash === '#studio') $('shuffle').click();
+});
+
+// INIT
+FONTS.forEach(f => { $('hf').add(new Option(f)); $('bf').add(new Option(f)); });
+$('hf').value = 'Roboto';
+$('bf').value = 'Open Sans';
+$('bg').value = '#f5f2ea';
+$('tx').value = '#1b261e';
+$('ac').value = '#3a7d44';
+
+render();
+renderLib();
+renderMeanings();
+renderDrive();
+renderInfo();
+route();
+drawSky();
+</script>
+<script>
+(()=>{
+const box=$('paste'),go=$('usePaste'),ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true})
+const redraw=()=>{$('swatches').dataset.p='';render()}
+box.placeholder='#2f3e2c, rgb() or teal'
+go.onclick=()=>{
+const found=(box.value.match(/(rgba?|hsla?|hwb|oklab|oklch|lab|lch)\([^)]*\)|#[0-9a-f]+\b|\b[a-z0-9]+\b/gi)||[]).map(t=>/^[0-9a-f]{6}$/i.test(t)?'#'+t:t).filter(t=>CSS.supports('color',t)&&!/^(transparent|currentcolor|inherit|initial|unset|revert)$/i.test(t))
+if(!found.length)return toast('Type a color, like #2f3e2c or teal.')
+palette=[...new Set(found.map(t=>{ctx.clearRect(0,0,1,1);ctx.fillStyle=t;ctx.fillRect(0,0,1,1);return '#'+[...ctx.getImageData(0,0,1,1).data].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('')}))].slice(0,8)
+thumb='';$('dzPreview').classList.remove('on');autoRoles();redraw()
+}
+box.onkeydown=e=>{if(e.key==='Enter')go.click()}
+addEventListener('dragover',e=>e.preventDefault())
+addEventListener('drop',e=>{
+if(e.target.closest&&e.target.closest('.dropzone'))return
+e.preventDefault()
+const f=e.dataTransfer.files[0]
+if(!f||!f.type.startsWith('image/'))return
+location.hash='studio';$('file').files=e.dataTransfer.files;$('file').dispatchEvent(new Event('change'))
+})
+})()
+</script>
+<script>
+(()=>{
+$('usePaste').parentNode.insertAdjacentHTML('afterend','<div id="wheel" aria-label="Color wheel"></div><input type="range" id="shade" min="15" max="100" value="100" aria-label="Brightness">')
+const w=$('wheel'),shade=$('shade')
+let h=0,sat=0
+const apply=()=>{
+const v=shade.value/100,f=n=>{const k=(n+h/60)%6;return Math.round(255*(v-v*sat*Math.max(0,Math.min(k,4-k,1)))).toString(16).padStart(2,'0')}
+$(activeRole).value='#'+f(5)+f(3)+f(1);render()
+}
+const at=e=>{
+const r=w.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2
+h=(Math.atan2(x,-y)*180/Math.PI+360)%360;sat=Math.min(1,Math.hypot(x,y)/(r.width/2));apply()
+}
+w.onpointerdown=e=>{w.setPointerCapture(e.pointerId);at(e)}
+w.onpointermove=e=>{if(e.buttons)at(e)}
+shade.oninput=()=>{w.style.filter='brightness('+shade.value/100+')';apply()}
+const setLook=k=>{document.documentElement.dataset.look=k;try{localStorage.setItem('look',k)}catch(e){}}
+$('infoNav').insertAdjacentHTML('beforebegin',[['white','#fff'],['cream','#faf6ec'],['mist','#dfe9ef']].map(([k,c])=>`<button class="look" type="button" data-k="${k}" title="${k} theme" aria-label="${k} theme" style="background:${c}"></button>`).join(''))
+document.querySelectorAll('.look').forEach(b=>b.onclick=()=>setLook(b.dataset.k))
+try{setLook(localStorage.getItem('look')||'white')}catch(e){}
+const HELP={home:'Open Studio to start. The round dots change the theme.',studio:'Add a photo, or type a color and press Enter. Choose Background, Text or Accent, then tap a color or use the wheel. Keys: Ctrl+K search, R random, Ctrl+S save.',library:'Saved themes stay in this browser. Load, export or delete them.',meanings:'Common associations, not proven effects. They change with culture.',drive:'Nothing syncs by itself. Download library.json and upload it to Google Drive. Restore it with the drop box.'}
+const pop=document.createElement('div');pop.id='help';pop.hidden=true;document.body.append(pop)
+$('infoNav').onclick=e=>{e.preventDefault();e.stopPropagation();pop.innerHTML=(HELP[location.hash.slice(1)]||HELP.home)+'<small>By Khaled, 2026</small>';pop.hidden=!pop.hidden}
+addEventListener('click',e=>{if(!pop.contains(e.target))pop.hidden=true})
+addEventListener('hashchange',()=>pop.hidden=true)
+})()
+</script>
+</body>
+</html>
