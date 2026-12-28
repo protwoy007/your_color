@@ -523,7 +523,7 @@ body{background-image:none}
     <a href="#studio">Studio</a>
     <a href="#library">Library</a>
     <a href="#meanings">Meanings</a>
-    <a href="#drive">Backup</a>
+    <!-- <a href="#drive">Backup</a> -->
   </div>
   <div class="nav-right">
     <button class="kbd-btn" id="openCmd" title="Command Palette"><span class="kbd-lbl">Search</span> <span class="kbd">Ctrl K</span></button>
@@ -1697,7 +1697,7 @@ const CMDS = [
   {label:'Open Studio', sub:'route', run:() => location.hash = 'studio'},
   {label:'Open Library', sub:'route', run:() => location.hash = 'library'},
   {label:'Open Color Meanings', sub:'route', run:() => location.hash = 'meanings'},
-  {label:'Open Drive Backup', sub:'route', run:() => location.hash = 'drive'},
+  //{label:'Open Drive Backup', sub:'route', run:() => location.hash = 'drive'},
   {label:'Open Developer Info (i)', sub:'route', run:() => location.hash = 'info'},
   {label:'Surprise Me (Randomize)', sub:'R', run:() => { location.hash = 'studio'; $('shuffle').click(); }},
   {label:'Auto-Fix Contrast (AA)', sub:'action', run:() => { location.hash = 'studio'; $('autoFix').click(); }},
