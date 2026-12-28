@@ -48,7 +48,7 @@ body{
 }
 #sky{
   position:fixed;inset:0;width:100%;height:100%;
-  pointer-events:none;z-index:1;
+  pointer-events:none;z-index:3;
 }
 a{color:inherit;text-decoration:none}
 button,select,textarea,input[type=text],input[type=url]{
@@ -510,6 +510,159 @@ body{background-image:none}
 #shade{display:block;width:180px;margin:0 auto 10px}
 .look{width:20px;height:20px;padding:0;border-radius:50%;border:1px solid #889}
 #help{position:fixed;top:60px;right:16px;z-index:50;width:min(280px,calc(100vw - 32px));padding:14px;background:var(--ui-2);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 12px 32px #0002}
+/* NEW EDITORIAL BOTANICAL HOME */
+#home{position:relative}
+.nature-scene{
+  display:none;position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(62% 55% at 78% 18%, color-mix(in srgb,var(--app) 22%,transparent), transparent 72%),
+    radial-gradient(50% 45% at 14% 88%, color-mix(in srgb,var(--clay) 16%,transparent), transparent 70%),
+    linear-gradient(170deg, var(--ui) 0%, color-mix(in srgb,var(--app) 8%,var(--ui-2)) 58%, color-mix(in srgb,var(--app) 15%,var(--ui-3)) 100%);
+}
+#home.on ~ .nature-scene{display:block}
+.nature-scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.home-shell{
+  position:relative;z-index:2;
+  min-height:calc(100vh - 110px);
+  display:grid;gap:36px;align-items:center;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  max-width:1180px;margin:0 auto;padding:28px 0 36px;
+}
+.home-left{min-width:0}
+.home-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:color-mix(in srgb,var(--app) 82%,#152018);
+  padding:7px 12px;border-radius:99px;
+  background:rgba(255,255,255,.68);border:1px solid var(--line);
+  backdrop-filter:blur(8px);margin-bottom:18px;
+}
+.home-kicker i{width:7px;height:7px;border-radius:0 7px 0 7px;background:var(--app);transform:rotate(-15deg);display:block}
+.home-title{
+  font:700 clamp(42px,6.8vw,82px)/.98 var(--disp);
+  letter-spacing:-.04em;margin:0 0 18px;color:var(--ink);
+}
+.home-title em{font-style:italic;color:var(--app);font-weight:600}
+.home-sub{
+  font-size:16.5px;line-height:1.62;color:var(--ink-2);
+  max-width:500px;margin:0 0 26px;
+}
+.home-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px}
+.home-actions .btn-primary{padding:12px 24px;border-radius:99px;font-size:14.5px}
+.home-actions .btn-ghost{padding:12px 20px;border-radius:99px;font-size:14.5px;background:rgba(255,255,255,.68);backdrop-filter:blur(8px)}
+.mood-label{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:9px}
+.mood-pills{display:flex;flex-wrap:wrap;gap:8px}
+.mood-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 12px;border-radius:99px;
+  background:rgba(255,255,255,.76);border:1px solid var(--line);
+  color:var(--ink);font-size:12.5px;font-weight:600;
+  backdrop-filter:blur(8px);cursor:pointer;
+  transition:transform .16s,border-color .16s,box-shadow .16s;
+}
+.mood-pill:hover{transform:translateY(-2px);border-color:var(--app);box-shadow:0 8px 20px rgba(27,38,30,.1)}
+.mood-pill .dots{display:flex;align-items:center}
+.mood-pill .dots i{width:11px;height:11px;border-radius:50%;margin-left:-3px;border:1.5px solid #fff;display:block}
+.mood-pill .dots i:first-child{margin-left:0}
+
+/* Right floating interactive specimen card */
+.home-card{
+  background:rgba(255,253,248,.82);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 24px 64px rgba(27,38,30,.12), 0 0 0 1px color-mix(in srgb,var(--line) 85%,transparent);
+  backdrop-filter:blur(16px);
+  border-radius:22px;padding:18px;min-width:0;
+  display:flex;flex-direction:column;gap:14px;
+  animation:popIn .45s cubic-bezier(.2,.8,.2,1);
+}
+.hc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 11px var(--mono);color:var(--ink-2)}
+.hc-swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.hc-sw{
+  height:78px;border-radius:12px;border:1px solid rgba(0,0,0,.08);
+  display:flex;align-items:flex-end;padding:6px;cursor:pointer;
+  transition:transform .18s;
+}
+.hc-sw:hover{transform:translateY(-4px)}
+.hc-sw span{font:600 9.5px var(--mono);opacity:.9;overflow:hidden;text-overflow:ellipsis}
+.hc-specimen{
+  border-radius:14px;padding:16px;border:1px solid var(--line);
+  transition:background-color .35s,color .35s,border-color .35s;
+}
+.hc-specimen h3{margin:0 0 6px;font-size:24px;line-height:1.12;letter-spacing:-.02em}
+.hc-specimen p{margin:0 0 12px;font-size:13px;line-height:1.5;opacity:.85}
+.hc-specimen-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hc-cta{padding:7px 14px;border-radius:99px;font-size:12px;font-weight:700;border:0;cursor:pointer}
+.hc-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){
+  .home-shell{grid-template-columns:minmax(0,1fr);min-height:auto;padding:18px 0 32px;gap:24px}
+  .hc-swatches{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .hc-sw{height:58px}
+}
+@media(max-width:440px){
+  .hc-sw span{display:none}
+}
+#sky{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:3;
+}
+.home-card{
+  animation:popIn .45s cubic-bezier(.2,.8,.2,1), floatCard 7s ease-in-out infinite .5s;
+}
+@keyframes floatCard{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@keyframes mistDrift{
+  0%,100%{transform:translateX(0) translateY(0)}
+  50%{transform:translateX(-22px) translateY(-6px)}
+}
+.nature-scene svg .mist-layer{animation:mistDrift 18s ease-in-out infinite}
+.nature-scene svg .mist-layer.slow{animation-duration:26s;animation-direction:reverse}
+
+/* Sticky Studio right preview on desktop */
+@media(min-width:981px){
+  .studio-grid > .stack:last-child{
+    position:sticky;
+    top:72px;
+    align-self:start;
+    max-height:calc(100vh - 90px);
+    overflow-y:auto;
+    padding-right:2px;
+  }
+}
+
+/* Interactive Hover Font Picker */
+.font-picker{display:flex;flex-direction:column;gap:4px;min-width:0}
+.font-picker select{display:none}
+.font-current{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:12px;color:var(--ink-2);padding:2px 2px 4px;
+}
+.font-current strong{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.font-list{
+  height:176px;overflow-y:auto;overscroll-behavior:contain;
+  border:1px solid var(--line);border-radius:10px;background:var(--ui-2);
+  padding:4px;display:flex;flex-direction:column;gap:2px;
+}
+.font-list::-webkit-scrollbar{width:6px}
+.font-list::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:99px}
+.font-opt{
+  width:100%;justify-content:space-between;align-items:center;text-align:left;
+  padding:7px 9px;border-radius:7px;border:1px solid transparent;
+  background:transparent;color:var(--ink);font-size:14px;font-weight:500;
+  transition:background .12s,border-color .12s,color .12s;
+  flex-shrink:0;
+}
+.font-opt:hover,.font-opt.previewing{
+  background:color-mix(in srgb,var(--app) 12%,var(--ui-2));
+  border-color:color-mix(in srgb,var(--app) 35%,var(--line));
+}
+.font-opt.on{
+  background:var(--app);color:var(--appon);border-color:transparent;font-weight:600;
+}
+.font-opt small{font:500 10px var(--mono);opacity:.72;flex-shrink:0}
+.font-hint{font-size:11px;color:var(--ink-3);margin-top:2px}
 #help small{display:block;margin-top:10px;opacity:.7}
 </style>
 </head>
@@ -523,7 +676,6 @@ body{background-image:none}
     <a href="#studio">Studio</a>
     <a href="#library">Library</a>
     <a href="#meanings">Meanings</a>
-    <!-- <a href="#drive">Backup</a> -->
   </div>
   <div class="nav-right">
     <button class="kbd-btn" id="openCmd" title="Command Palette"><span class="kbd-lbl">Search</span> <span class="kbd">Ctrl K</span></button>
@@ -535,22 +687,74 @@ body{background-image:none}
 
 <!-- HOME -->
 <section class="page" id="home">
-  <div class="hero">
-    <div class="eyebrow">Botanical Color &amp; Design Token Studio</div>
-    <h1>Colors gathered from nature.<br><span>Built for real websites.</span></h1>
-    <p class="lead">Drop in a forest photo, paste HEX codes, or explore color associations. Extract clean, readable palettes without muddy browns, preview them live, and export an AI-ready spec file whenever you want.</p>
-    <div class="hero-cta">
-      <a class="btn-primary" style="padding:11px 22px;border-radius:99px" href="#studio">Open Studio &rarr;</a>
-      <a class="btn-ghost" style="padding:11px 18px;border-radius:99px;border:1px solid var(--line)" href="#meanings">Color Meanings</a>
+  <div class="home-shell">
+    <div class="home-left">
+      <div class="home-kicker"><i></i><span>Botanical Color Studio</span></div>
+      <h1 class="home-title">Natural color,<br><em>crafted</em> for the web.</h1>
+      <p class="home-sub">Turn any photo or mood into a crisp, readable palette with live font previews and instant CSS or AI-ready exports.</p>
+      <div class="home-actions">
+        <a class="btn-primary" href="#studio">Open Studio &rarr;</a>
+        <a class="btn-ghost" href="#meanings">Explore Meanings</a>
+      </div>
+      <div class="mood-label">Try a living mood</div>
+      <div class="mood-pills" id="homeMoods"></div>
     </div>
-    <div class="stat-grid">
-      <div class="stat"><div class="k">01 // Extractor</div><div class="v">Balanced K-Means++</div><div class="d">Drag-drop, browse, or paste images. Separates light, dark, and vivid tones so tree photos stay crisp.</div></div>
-      <div class="stat"><div class="k">02 // AI Spec</div><div class="v">On-Demand .md / JSON</div><div class="d">Nothing downloads automatically unless you tick it. Export structured prompts for any AI anytime.</div></div>
-      <div class="stat"><div class="k">03 // Backup</div><div class="v">Drive Folder Link</div><div class="d">Save your Drive link in code or here, then download and upload your JSON backup manually.</div></div>
-      <div class="stat"><div class="k">04 // Publish</div><div class="v">Standalone Showcase</div><div class="d">Generate a clean public <code class="mono">index.html</code> page ready for GitHub Pages or Netlify Drop.</div></div>
+
+    <div class="home-card" id="homeCard">
+      <div class="hc-top">
+        <span id="hcName">Forest Canopy</span>
+        <span id="hcContrast" class="badge ok">14.2:1 AAA</span>
+      </div>
+      <div class="hc-swatches" id="hcSwatches"></div>
+      <div class="hc-specimen" id="hcSpecimen">
+        <h3 id="hcHeading">Quiet light through moss</h3>
+        <p id="hcBody">Pair expressive serif headlines with calm, legible body copy tuned for real websites.</p>
+        <div class="hc-specimen-foot">
+          <span class="mono" style="font-size:11px;opacity:.78" id="hcFonts">Fraunces &bull; Plus Jakarta Sans</span>
+          <a href="#studio" class="hc-cta" id="hcCta">Edit in Studio</a>
+        </div>
+      </div>
+      <div class="hc-bottom">
+        <button type="button" class="btn-ghost btn-sm" id="homeShuffle">&#x21bb; New Surprise</button>
+        <a href="#library" class="btn-ghost btn-sm" style="border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:12.5px">View Library</a>
+      </div>
     </div>
   </div>
 </section>
+<div class="nature-scene" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="glowSun" cx="76%" cy="22%" r="42%">
+        <stop offset="0%" stop-color="#fff9e2" stop-opacity=".75"/>
+        <stop offset="45%" stop-color="#f5ecd0" stop-opacity=".28"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="mistWave1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="currentColor" stop-opacity=".09"/>
+        <stop offset="100%" stop-color="currentColor" stop-opacity=".02"/>
+      </linearGradient>
+      <linearGradient id="mistWave2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="currentColor" stop-opacity=".14"/>
+        <stop offset="100%" stop-color="currentColor" stop-opacity=".04"/>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#glowSun)"/>
+    <g style="color:var(--app)">
+      <!-- Smooth organic horizon contours -->
+      <path class="mist-layer" d="M0,560 C280,470 520,620 820,515 C1080,425 1290,510 1440,465 L1440,900 L0,900 Z" fill="url(#mistWave1)"/>
+      <path class="mist-layer slow" d="M0,660 C310,590 610,720 960,625 C1210,560 1350,620 1440,590 L1440,900 L0,900 Z" fill="url(#mistWave2)"/>
+      <!-- Subtle botanical leaf silhouettes framing bottom-left & top-right -->
+      <g opacity=".13" fill="currentColor">
+        <path d="M-20,900 C20,760 110,660 220,610 C150,700 120,790 110,900 Z"/>
+        <path d="M90,900 C130,800 205,725 305,695 C235,765 200,830 190,900 Z"/>
+        <path d="M1460,0 C1410,120 1325,215 1220,270 C1300,175 1335,90 1350,0 Z"/>
+        <path d="M1370,0 C1330,90 1260,155 1170,190 C1235,120 1265,60 1280,0 Z"/>
+      </g>
+      <!-- Delicate contour line accent -->
+      <path d="M0,610 C320,520 620,665 980,560 C1220,490 1360,545 1440,515" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1.5"/>
+    </g>
+  </svg>
+</div>
 
 <!-- STUDIO -->
 <section class="page" id="studio">
@@ -627,9 +831,20 @@ body{background-image:none}
         </div>
 
         <div class="grid2" style="margin-top:12px">
-          <div class="field"><label>Heading Font</label><select id="hf" style="width:100%"></select></div>
-          <div class="field"><label>Body Font</label><select id="bf" style="width:100%"></select></div>
+          <div class="field font-picker">
+            <label>Heading Font</label>
+            <select id="hf" style="width:100%"></select>
+            <div class="font-current"><strong id="hfName">Roboto</strong><span class="dim">hover to try</span></div>
+            <div class="font-list" id="hfList" role="listbox" aria-label="Heading font list"></div>
+          </div>
+          <div class="field font-picker">
+            <label>Body Font</label>
+            <select id="bf" style="width:100%"></select>
+            <div class="font-current"><strong id="bfName">Open Sans</strong><span class="dim">hover to try</span></div>
+            <div class="font-list" id="bfList" role="listbox" aria-label="Body font list"></div>
+          </div>
         </div>
+        <div class="font-hint">Scroll or hover any font name to preview it live on the right. Click to keep it.</div>
 
         <div style="margin-top:12px">
           <div class="field"><label>Accent Tonal Scale (50–950)</label></div>
@@ -700,7 +915,6 @@ body{background-image:none}
     </div>
     <div class="row">
       <input type="text" id="libSearch" placeholder="Search name or tag..." style="width:210px">
-      <button class="btn-ghost btn-sm" id="exportLibJson">Export Backup JSON</button>
     </div>
   </div>
   <div class="lib-grid" id="lib"></div>
@@ -723,60 +937,6 @@ body{background-image:none}
   <div class="mean-grid" id="bands"></div>
 </section>
 
-<!-- DRIVE BACKUP -->
-<section class="page" id="drive">
-  <div class="sec-head">
-    <div>
-      <div class="eyebrow">Manual Cloud Backup</div>
-      <h2>Google Drive Backup Link</h2>
-      <p>This app does <b>not</b> auto-sync to Google Drive. It saves your Drive folder link so you can quickly open it and upload your downloaded JSON backup yourself.</p>
-    </div>
-  </div>
-
-  <div class="drive-grid">
-    <div class="stack">
-      <div class="panel">
-        <div class="panel-title"><span>Your Drive Folder Link</span><span class="badge" id="driveBadge">Not configured</span></div>
-        <div class="field">
-          <label>Google Drive Folder or File URL</label>
-          <input type="url" id="driveInput" class="mono" placeholder="https://drive.google.com/drive/folders/YOUR_FOLDER_ID">
-        </div>
-        <div class="row" style="margin-top:12px">
-          <button class="btn-primary" id="saveDriveLink">Save Link</button>
-          <a class="btn-ghost" id="openDriveBtn" href="#" target="_blank" rel="noopener" style="padding:8px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px">Open Drive &nearr;</a>
-          <button class="btn-ghost" id="copyDriveLink">Copy Link</button>
-        </div>
-        <div id="driveStatus" class="mono muted" style="font-size:11.5px;margin-top:8px"></div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title"><span>Download &amp; Restore Backup</span><span class="badge" id="libCountBadge">0 themes</span></div>
-        <p class="muted" style="font-size:13px;margin:0 0 12px">Download your library file and upload it manually to your Drive folder. Restore it anytime below.</p>
-        <div class="row" style="margin-bottom:12px">
-          <button class="btn-primary" id="backup">Download library.json</button>
-          <button class="btn-ghost" id="backupAiAll">All AI Specs (.json)</button>
-        </div>
-        <div class="dropzone" id="restoreDrop" style="padding:16px">
-          <input type="file" id="restore" accept=".json">
-          <div class="dz-title">Drop backup <code class="mono">.json</code> or click to restore</div>
-          <div class="dz-sub">Merges new themes without overwriting existing ones</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-title"><span>Save Permanently In Code</span><span class="badge mono">Top of &lt;script&gt;</span></div>
-      <p class="muted" style="font-size:12.5px;margin:0 0 8px">Open <code class="mono">theme-library.html</code> and paste your Google Drive link inside <code class="mono">APP_CONFIG</code>:</p>
-      <pre class="code-box" id="configSnippet"></pre>
-      <ol class="step-list">
-        <li><span class="step-num">1</span><span>Create a folder in Google Drive (e.g. <code class="mono">ChromaLab-Backups</code>) and copy its link.</span></li>
-        <li><span class="step-num">2</span><span>Paste it into <code class="mono">APP_CONFIG.driveLink</code> at the top of the script (or save it here in the browser).</span></li>
-        <li><span class="step-num">3</span><span>Click <b>Download library.json</b>, then click <b>Open Drive</b> and upload that file yourself.</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
 <section class="page" id="info">
   <div class="sec-head">
     <div>
@@ -790,7 +950,6 @@ body{background-image:none}
 <li><b>Photo:</b> drop it, browse, or paste with Ctrl+V.</li>
 <li><b>Typing box:</b> HEX, rgb(), hsl(), oklch() or a color name, then Enter.</li>
 <li><b>Apply:</b> choose Background, Text or Accent, then tap a swatch. Auto-fix AA makes text readable.</li>
-<li><b>Backup:</b> themes stay in this browser. Download library.json and upload it to Google Drive yourself.</li>
 <li><b>Meanings:</b> common associations, not proven effects. They change with culture and context.</li>
 <li><b>Keys:</b> Ctrl+K search, R randomize, Ctrl+S save.</li>
 </ul></div>
@@ -859,12 +1018,9 @@ body{background-image:none}
 
 <script>
 /* =========================================================================
-   USER CONFIG — EDIT YOUR DRIVE LINK & DEVELOPER INFO RIGHT HERE
+   USER CONFIG — EDIT YOUR DEVELOPER INFO RIGHT HERE
    ========================================================================= */
 const APP_CONFIG = {
-  // Paste your Google Drive folder or file share link below (manual backup only):
-  driveLink: '', // e.g. 'https://drive.google.com/drive/folders/YOUR_FOLDER_ID'
-
   // Your permanent developer info shown in the "i" Info section:
   developer: {
     name: 'Khaled',
@@ -1388,15 +1544,82 @@ $('usePaste').onclick = () => {
   autoRoles(); $('swatches').dataset.p = ''; render();
   toast(`Loaded ${palette.length} HEX colors.`);
 };
+const SURPRISE_PALETTES = [
+  {name:'Forest Canopy',    bg:'#f4f6f0', tx:'#1a281d', ac:'#2f6f3e', pal:['#f4f6f0','#1a281d','#2f6f3e','#6a994e','#a7c957','#8d6a4f']},
+  {name:'Ocean Mist',       bg:'#f1f6f9', tx:'#102533', ac:'#0e7490', pal:['#f1f6f9','#102533','#0e7490','#38bdf8','#64748b','#dbeafe']},
+  {name:'Autumn Maple',     bg:'#faf4ec', tx:'#2b1914', ac:'#b8432b', pal:['#faf4ec','#2b1914','#b8432b','#d97706','#eab308','#6d4c41']},
+  {name:'Desert Dune',      bg:'#f7f1e3', tx:'#2c2117', ac:'#b56547', pal:['#f7f1e3','#2c2117','#b56547','#d4a373','#7f5539','#e6ccb2']},
+  {name:'Nordic Pine',      bg:'#eef2f1', tx:'#162321', ac:'#1f6f5f', pal:['#eef2f1','#162321','#1f6f5f','#52b788','#8da9a3','#d8e2dc']},
+  {name:'Sakura Breeze',    bg:'#fdf6f8', tx:'#2f1b24', ac:'#c24172', pal:['#fdf6f8','#2f1b24','#c24172','#f472b6','#fbcfe8','#7d5a6a']},
+  {name:'Twilight Cedar',   bg:'#141c17', tx:'#eef2ec', ac:'#76c893', pal:['#141c17','#1e2b23','#eef2ec','#76c893','#3a7d44','#d9ed92']},
+  {name:'Midnight Lagoon',  bg:'#0e1720', tx:'#eaf4fa', ac:'#38bdf8', pal:['#0e1720','#162636','#eaf4fa','#38bdf8','#0ea5e9','#818cf8']},
+  {name:'Espresso Roast',   bg:'#1b1411', tx:'#f6eee4', ac:'#d99b52', pal:['#1b1411','#2b201a','#f6eee4','#d99b52','#b56547','#a68a64']},
+  {name:'Plum Dusk',        bg:'#191321', tx:'#f4eef8', ac:'#c084fc', pal:['#191321','#261d33','#f4eef8','#c084fc','#8b5cf6','#f472b6']},
+  {name:'Meadow Morning',   bg:'#f7faf1', tx:'#1d2b16', ac:'#4d7c0f', pal:['#f7faf1','#1d2b16','#4d7c0f','#84cc16','#fde047','#65a30d']},
+  {name:'Coastal Slate',    bg:'#f2f5f7', tx:'#1e293b', ac:'#2563eb', pal:['#f2f5f7','#1e293b','#2563eb','#0ea5e9','#64748b','#cbd5e1']},
+  {name:'Lavender Field',   bg:'#f6f4fb', tx:'#221933', ac:'#6d28d9', pal:['#f6f4fb','#221933','#6d28d9','#a78bfa','#ddd6fe','#4c1d95']},
+  {name:'Matcha Cream',     bg:'#f5f6ed', tx:'#1e2618', ac:'#557a3c', pal:['#f5f6ed','#1e2618','#557a3c','#8fb339','#dce4c7','#6f5e53']},
+  {name:'Terracotta Clay',  bg:'#faf3ee', tx:'#2b1a14', ac:'#c2593f', pal:['#faf3ee','#2b1a14','#c2593f','#e07a5f','#3d405b','#f2cc8f']},
+  {name:'Deep Emerald',     bg:'#0f1e18', tx:'#eaf5ef', ac:'#34d399', pal:['#0f1e18','#183026','#eaf5ef','#34d399','#10b981','#a7f3d0']},
+  {name:'Sunlit Lemon',     bg:'#fcfbf2', tx:'#262312', ac:'#ca8a04', pal:['#fcfbf2','#262312','#ca8a04','#eab308','#4d7c0f','#fef08a']},
+  {name:'Berry Orchard',    bg:'#faf2f5', tx:'#2b141e', ac:'#9d174d', pal:['#faf2f5','#2b141e','#9d174d','#db2777','#fbcfe8','#3f6212']},
+  {name:'Bamboo Garden',    bg:'#f0f4ee', tx:'#1c2419', ac:'#3f6212', pal:['#f0f4ee','#1c2419','#3f6212','#65a30d','#b7c99b','#78716c']},
+  {name:'Stormy Horizon',   bg:'#13181f', tx:'#e9eff6', ac:'#60a5fa', pal:['#13181f','#1e2631','#e9eff6','#60a5fa','#2dd4bf','#94a3b8']}
+];
+const FONT_PAIRS = [
+  ['Fraunces','Plus Jakarta Sans'],['Playfair Display','Lora'],['Space Grotesk','Inter'],
+  ['Bricolage Grotesque','DM Sans'],['Montserrat','Open Sans'],['Outfit','Manrope'],
+  ['Poppins','Nunito'],['Raleway','Source Sans 3'],['Merriweather','Work Sans'],
+  ['Rubik','Roboto'],['Fraunces','Inter'],['Playfair Display','Plus Jakarta Sans']
+];
+function hslToHex(h,s,l){
+  h=((h%360)+360)%360; s=clamp(s,0,100)/100; l=clamp(l,0,100)/100;
+  const a=s*Math.min(l,1-l), f=n=>{const k=(n+h/30)%12; return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};
+  return '#'+f(0)+f(8)+f(4);
+}
+function randomHarmony(){
+  const baseH = Math.floor(Math.random()*360);
+  const dark = Math.random() < .35;
+  const mode = pick(['Analogous','Complementary','Triadic','Split-Comp','Monochrome']);
+  const off = mode==='Analogous'?32:mode==='Complementary'?180:mode==='Triadic'?120:mode==='Split-Comp'?150:18;
+  const bg = dark ? hslToHex(baseH, 24, 9 + Math.floor(Math.random()*5)) : hslToHex(baseH, 32, 95 + Math.floor(Math.random()*3));
+  const tx = dark ? hslToHex(baseH, 18, 92) : hslToHex(baseH, 28, 13);
+  const acH = (baseH + (mode==='Monochrome'?0:off)) % 360;
+  const ac = hslToHex(acH, 52 + Math.floor(Math.random()*28), dark ? 62 : 38);
+  const s2 = hslToHex((baseH + off*2)%360, 48, 52);
+  const s3 = hslToHex((baseH + 40)%360, 36, dark?30:72);
+  const s4 = hslToHex((baseH + 200)%360, 26, dark?22:84);
+  return {name:`${mode} #${baseH}`, bg, tx, ac, pal:[bg, tx, ac, s2, s3, s4]};
+}
+let surpriseTick = 0;
 $('shuffle').onclick = () => {
-  const bg = pick(palette);
-  const top = [...palette].sort((a,b) => ratio(bg,b) - ratio(bg,a))[0];
-  $('bg').value = bg;
-  $('tx').value = ratio(bg,top) >= 4.5 ? top : best(bg);
-  $('ac').value = pick(palette.filter(c => c !== bg)) || '#3a7d44';
-  $('hf').value = pick(FONTS.slice(0, 6));
-  $('bf').value = pick(['Plus Jakarta Sans','Inter','Poppins','Nunito']);
+  surpriseTick++;
+  const r = Math.random();
+  let label = '';
+  if(r < 0.50){
+    const p = pick(SURPRISE_PALETTES);
+    palette = [...p.pal];
+    $('bg').value = p.bg; $('tx').value = p.tx; $('ac').value = p.ac;
+    label = p.name;
+  } else if(r < 0.85){
+    const h = randomHarmony();
+    palette = [...h.pal];
+    $('bg').value = h.bg; $('tx').value = h.tx; $('ac').value = h.ac;
+    label = h.name;
+  } else {
+    const bg = pick(palette);
+    const top = [...palette].sort((a,b) => ratio(bg,b) - ratio(bg,a))[0];
+    $('bg').value = bg;
+    $('tx').value = ratio(bg,top) >= 4.5 ? top : best(bg);
+    $('ac').value = pick(palette.filter(c => c !== bg)) || '#3a7d44';
+    label = 'Palette Remix';
+  }
+  const [hf, bf] = pick(FONT_PAIRS);
+  $('hf').value = hf; $('bf').value = bf;
+  $('swatches').dataset.p = '';
+  syncFontPickers();
   render();
+  toast(`Surprise: ${label} · ${hf} + ${bf}`);
 };
 $('invertMode').onclick = () => {
   const dark = lum($('bg').value) < .4;
@@ -1479,7 +1702,7 @@ $('lib').onclick = e => {
     const t = lib[load];
     palette = [...t.palette]; thumb = t.thumb;
     ['bg','tx','ac','hf','bf','name','tag'].forEach(k => $(k).value = t[k]);
-    $('swatches').dataset.p = ''; render(); location.hash = 'studio';
+    $('swatches').dataset.p = ''; syncFontPickers(); render(); location.hash = 'studio';
     toast(`Loaded "${t.name}"`);
   }
   if(aimd !== undefined){
@@ -1543,67 +1766,6 @@ $('bands').onclick = e => {
   toast(`Applied ${b.dataset.mname}.`);
 };
 
-// DRIVE BACKUP
-function getDriveLink(){
-  try { return localStorage.getItem('driveLink') || APP_CONFIG.driveLink || ''; }
-  catch(e){ return APP_CONFIG.driveLink || ''; }
-}
-function renderDrive(){
-  const link = getDriveLink().trim(), valid = /^https?:\/\//i.test(link);
-  $('driveInput').value = link;
-  $('openDriveBtn').href = valid ? link : '#';
-  $('openDriveBtn').style.opacity = valid ? '1' : '.45';
-  $('openDriveBtn').style.pointerEvents = valid ? 'auto' : 'none';
-  $('driveBadge').textContent = valid ? 'Link Saved' : 'Not configured';
-  $('driveBadge').className = 'badge ' + (valid ? 'ok' : 'warn');
-  $('configSnippet').textContent =
-`const APP_CONFIG = {
-  driveLink: '${link || 'https://drive.google.com/drive/folders/YOUR_FOLDER_ID'}',
-  developer: {
-    name: '${APP_CONFIG.developer.name}',
-    role: '${APP_CONFIG.developer.role}',
-    brand: '${APP_CONFIG.developer.brand}',
-    year: '${APP_CONFIG.developer.year}'
-  }
-};`;
-}
-$('saveDriveLink').onclick = () => {
-  const v = $('driveInput').value.trim();
-  if(v && !/^https?:\/\//i.test(v)) return toast('Enter a valid https:// Google Drive URL.');
-  try { localStorage.setItem('driveLink', v); } catch(e){}
-  renderDrive();
-  $('driveStatus').textContent = v ? 'Saved locally. Remember to upload library.json manually.' : 'Link cleared.';
-  toast(v ? 'Drive link saved.' : 'Link cleared.');
-};
-$('copyDriveLink').onclick = () => {
-  const l = getDriveLink().trim();
-  if(!l) return toast('No Drive link saved yet.');
-  copyText(l, 'Drive link copied.');
-};
-const doBackup = () => { download('chromalab-library.json', JSON.stringify(lib, null, 2), 'application/json'); toast('Downloaded chromalab-library.json'); };
-$('backup').onclick = doBackup;
-$('exportLibJson').onclick = doBackup;
-$('backupAiAll').onclick = () => {
-  if(!lib.length) return toast('Save a theme first.');
-  download('chromalab-all-ai-tokens.json', JSON.stringify(lib.map(generateAiTokens), null, 2), 'application/json');
-};
-async function restoreFile(file){
-  if(!file) return;
-  try {
-    const arr = JSON.parse(await file.text());
-    const add = (Array.isArray(arr) ? arr : []).map(clean).filter(Boolean);
-    const have = new Set(lib.map(t => `${t.name}|${t.bg}|${t.tx}|${t.ac}`));
-    const fresh = add.filter(t => !have.has(`${t.name}|${t.bg}|${t.tx}|${t.ac}`));
-    lib.push(...fresh); store(); renderLib();
-    toast(`Restored ${fresh.length} theme${fresh.length===1?'':'s'}.`);
-  } catch(e){ toast('Not a valid JSON backup file.'); }
-}
-$('restore').onchange = e => restoreFile(e.target.files[0]);
-const rDrop = $('restoreDrop');
-['dragenter','dragover'].forEach(ev => rDrop.addEventListener(ev, e => { e.preventDefault(); rDrop.classList.add('drag'); }));
-['dragleave','drop'].forEach(ev => rDrop.addEventListener(ev, e => { e.preventDefault(); rDrop.classList.remove('drag'); }));
-rDrop.addEventListener('drop', e => restoreFile(e.dataTransfer.files[0]));
-
 // DEVELOPER INFO (i)
 function renderInfo(){
   const d = APP_CONFIG.developer;
@@ -1630,53 +1792,65 @@ function renderInfo(){
 }
 $('copyDevCode').onclick = () => copyText($('devCodeBox').textContent, 'Config snippet copied.');
 
-// FALLING LEAVES CANVAS (respects OS prefers-reduced-motion automatically; no toggle button)
+// FALLING LEAVES CANVAS (visible above background, pointer-events:none)
 const sky = $('sky'), g = sky.getContext('2d');
 const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let W = 0, H = 0, wind = 0, leaves = [];
 const resize = () => { W = sky.width = innerWidth; H = sky.height = innerHeight; };
 const makeLeaf = (x, y, burst) => ({
   x, y, burst,
-  r: 6 + Math.random() * 11,
+  r: 8 + Math.random() * 13,
   a: Math.random() * 6.28,
-  s: .28 + Math.random() * .85,
+  s: .4 + Math.random() * 1.1,
+  sway: Math.random() * 6.28,
   c: Math.floor(Math.random() * 99),
-  vx: burst ? (Math.random() - .5) * 11 : 0,
-  vy: burst ? -Math.random() * 12 : 0,
-  alpha: burst ? .85 : .28 + Math.random() * .25
+  vx: burst ? (Math.random() - .5) * 12 : 0,
+  vy: burst ? -Math.random() * 13 : 0,
+  alpha: burst ? .92 : .55 + Math.random() * .32
 });
+function leafColor(i){
+  const bgHex = $('bg').value.toLowerCase();
+  const visible = palette.filter(c => c.toLowerCase() !== bgHex && ratio(c, bgHex) > 1.25);
+  const src = visible.length ? visible : ['#3a7d44','#6a994e','#b56547','#d4a373'];
+  return src[i % src.length];
+}
 function burstLeaves(){
-  if(reducedMotion) return;
   for(let i = 0; i < 65; i++) leaves.push(makeLeaf(W / 2, H * .75, true));
 }
 resize();
 window.addEventListener('resize', resize);
-window.addEventListener('pointermove', e => { wind = (e.clientX / Math.max(1, W) - .5) * 2.4; });
-for(let i = 0; i < 38; i++) leaves.push(makeLeaf(Math.random() * W, Math.random() * H, false));
+window.addEventListener('pointermove', e => { wind = (e.clientX / Math.max(1, W) - .5) * 3.2; });
+for(let i = 0; i < 52; i++) leaves.push(makeLeaf(Math.random() * W, Math.random() * H, false));
 function drawSky(){
   g.clearRect(0, 0, W, H);
   const onHome = $('home').classList.contains('on');
   leaves = leaves.filter(l => !l.burst || l.y < H + 40);
-  if(!reducedMotion){
-    for(const l of leaves){
-      l.a += .016 * l.s;
-      l.x += Math.sin(l.a) * .7 + l.vx + (l.burst ? 0 : wind * l.s * .6);
-      l.y += l.s * .9 + l.vy;
-      if(l.burst){ l.vy += .22; l.vx *= .985; }
-      else { if(l.y > H + 20) l.y = -20; l.x = (l.x + W) % W; }
-      if(!onHome && !l.burst) continue;
-      g.save();
-      g.globalAlpha = l.alpha;
-      g.translate(l.x, l.y);
-      g.rotate(l.a);
-      g.fillStyle = palette[l.c % palette.length];
-      g.beginPath();
-      g.moveTo(-l.r, 0);
-      g.quadraticCurveTo(0, -l.r * .9, l.r, 0);
-      g.quadraticCurveTo(0, l.r * .9, -l.r, 0);
-      g.fill();
-      g.restore();
-    }
+  for(const l of leaves){
+    l.sway += .022 * l.s;
+    l.a += .018 * l.s;
+    l.x += Math.sin(l.sway) * 1.15 + l.vx + (l.burst ? 0 : wind * l.s * .75);
+    l.y += l.s * 1.05 + l.vy;
+    if(l.burst){ l.vy += .22; l.vx *= .985; }
+    else { if(l.y > H + 24) { l.y = -24; l.x = Math.random() * W; } l.x = (l.x + W) % W; }
+    if(!onHome && !l.burst) continue;
+    g.save();
+    g.globalAlpha = l.alpha;
+    g.translate(l.x, l.y);
+    g.rotate(l.a);
+    g.fillStyle = leafColor(l.c);
+    g.beginPath();
+    g.moveTo(-l.r, 0);
+    g.quadraticCurveTo(0, -l.r * .82, l.r, 0);
+    g.quadraticCurveTo(0, l.r * .82, -l.r, 0);
+    g.fill();
+    // subtle center vein
+    g.strokeStyle = 'rgba(255,255,255,.35)';
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(-l.r * .75, 0);
+    g.lineTo(l.r * .75, 0);
+    g.stroke();
+    g.restore();
   }
   requestAnimationFrame(drawSky);
 }
@@ -1684,7 +1858,7 @@ function drawSky(){
 // ROUTER
 function route(){
   const h = location.hash.slice(1);
-  const id = ['studio','library','meanings','drive','info'].includes(h) ? h : 'home';
+  const id = ['studio','library','meanings','info'].includes(h) ? h : 'home';
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === id));
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('on', a.hash === '#' + id));
   $('infoNav').classList.toggle('on', id === 'info');
@@ -1697,7 +1871,6 @@ const CMDS = [
   {label:'Open Studio', sub:'route', run:() => location.hash = 'studio'},
   {label:'Open Library', sub:'route', run:() => location.hash = 'library'},
   {label:'Open Color Meanings', sub:'route', run:() => location.hash = 'meanings'},
-  //{label:'Open Drive Backup', sub:'route', run:() => location.hash = 'drive'},
   {label:'Open Developer Info (i)', sub:'route', run:() => location.hash = 'info'},
   {label:'Surprise Me (Randomize)', sub:'R', run:() => { location.hash = 'studio'; $('shuffle').click(); }},
   {label:'Auto-Fix Contrast (AA)', sub:'action', run:() => { location.hash = 'studio'; $('autoFix').click(); }},
@@ -1727,18 +1900,145 @@ window.addEventListener('keydown', e => {
   if(e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey && location.hash === '#studio') $('shuffle').click();
 });
 
+// INTERACTIVE HOVER/SCROLL FONT PICKERS
+function previewFontTemporarily(which, font){
+  const s = $('site').style;
+  if(which === 'hf'){
+    s.setProperty('--hf', `'${font}', Georgia, serif`);
+    $('hfName').textContent = font;
+  } else {
+    s.setProperty('--bf', `'${font}', system-ui, sans-serif`);
+    $('bfName').textContent = font;
+  }
+}
+function restoreLockedFonts(){
+  const s = $('site').style;
+  s.setProperty('--hf', `'${$('hf').value}', Georgia, serif`);
+  s.setProperty('--bf', `'${$('bf').value}', system-ui, sans-serif`);
+  $('hfName').textContent = $('hf').value;
+  $('bfName').textContent = $('bf').value;
+}
+function syncFontPickers(){
+  ['hf','bf'].forEach(id => {
+    const val = $(id).value;
+    $(id+'Name').textContent = val;
+    const list = $(id+'List');
+    if(!list) return;
+    list.querySelectorAll('.font-opt').forEach(btn => {
+      btn.classList.toggle('on', btn.dataset.font === val);
+      btn.classList.remove('previewing');
+    });
+  });
+}
+function buildFontPicker(id){
+  const list = $(id+'List');
+  list.innerHTML = FONTS.map(f =>
+    `<button type="button" class="font-opt" data-font="${esc(f)}" style="font-family:'${f}',sans-serif"><span>${esc(f)}</span><small>Aa</small></button>`
+  ).join('');
+  let lastHoverFont = '';
+  const hoverAt = e => {
+    const b = e.target.closest('.font-opt');
+    if(!b) return;
+    const f = b.dataset.font;
+    if(f === lastHoverFont) return;
+    lastHoverFont = f;
+    list.querySelectorAll('.font-opt').forEach(x => x.classList.toggle('previewing', x === b));
+    previewFontTemporarily(id, f);
+  };
+  list.addEventListener('pointermove', hoverAt);
+  list.addEventListener('pointerover', hoverAt);
+  list.addEventListener('scroll', e => {
+    // Also update live preview when scrolling the font list under the pointer!
+    const el = document.elementFromPoint(lastMouseX, lastMouseY);
+    if(el && list.contains(el)){
+      const b = el.closest('.font-opt');
+      if(b && b.dataset.font !== lastHoverFont){
+        lastHoverFont = b.dataset.font;
+        list.querySelectorAll('.font-opt').forEach(x => x.classList.toggle('previewing', x === b));
+        previewFontTemporarily(id, b.dataset.font);
+      }
+    }
+  }, {passive:true});
+  list.addEventListener('pointerleave', () => {
+    lastHoverFont = '';
+    list.querySelectorAll('.font-opt').forEach(x => x.classList.remove('previewing'));
+    restoreLockedFonts();
+  });
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.font-opt');
+    if(!b) return;
+    $(id).value = b.dataset.font;
+    syncFontPickers();
+    render();
+    toast(`${id==='hf'?'Heading':'Body'} font set to ${b.dataset.font}`);
+  });
+}
+let lastMouseX = 0, lastMouseY = 0;
+window.addEventListener('pointermove', e => { lastMouseX = e.clientX; lastMouseY = e.clientY; }, {passive:true});
+
+// HOME INTERACTIVE CARD & MOOD PILLS
+const HOME_MOODS = SURPRISE_PALETTES.slice(0, 4);
+function renderHomeCard(name){
+  const bg = $('bg').value, tx = $('tx').value, ac = $('ac').value;
+  const r = ratio(bg, tx);
+  $('hcName').textContent = name || 'Active Palette';
+  $('hcContrast').textContent = `${r.toFixed(1)}:1 ${r>=7?'AAA':r>=4.5?'AA':'LOW'}`;
+  $('hcContrast').className = 'badge ' + (r>=4.5?'ok':'warn');
+  $('hcSwatches').innerHTML = palette.slice(0, 5).map(c =>
+    `<div class="hc-sw" style="background:${c};color:${best(c)}" data-copy="${c}" title="Copy ${c}"><span>${c.toUpperCase()}</span></div>`
+  ).join('');
+  const sp = $('hcSpecimen');
+  sp.style.background = bg;
+  sp.style.color = tx;
+  sp.style.borderColor = mix(bg, tx, .18);
+  $('hcHeading').style.fontFamily = `'${$('hf').value}', Georgia, serif`;
+  $('hcBody').style.fontFamily = `'${$('bf').value}', system-ui, sans-serif`;
+  $('hcFonts').textContent = `${$('hf').value} · ${$('bf').value}`;
+  const cta = $('hcCta');
+  cta.style.background = ac;
+  cta.style.color = best(ac);
+}
+function initHome(){
+  $('homeMoods').innerHTML = HOME_MOODS.map((m,i) =>
+    `<button type="button" class="mood-pill" data-mood="${i}"><span class="dots"><i style="background:${m.bg}"></i><i style="background:${m.ac}"></i><i style="background:${m.tx}"></i></span><span>${esc(m.name)}</span></button>`
+  ).join('');
+  $('homeMoods').onclick = e => {
+    const b = e.target.closest('button[data-mood]'); if(!b) return;
+    const m = HOME_MOODS[b.dataset.mood];
+    palette = [...m.pal];
+    $('bg').value = m.bg; $('tx').value = m.tx; $('ac').value = m.ac;
+    $('swatches').dataset.p = '';
+    render();
+    renderHomeCard(m.name);
+    burstLeaves();
+  };
+  $('hcSwatches').onclick = e => {
+    const s = e.target.closest('.hc-sw'); if(!s) return;
+    copyText(s.dataset.copy, `Copied ${s.dataset.copy.toUpperCase()}`);
+  };
+  $('homeShuffle').onclick = () => {
+    $('shuffle').click();
+    renderHomeCard('Surprise Mix');
+    burstLeaves();
+  };
+  renderHomeCard('Forest Canopy');
+}
+
 // INIT
 FONTS.forEach(f => { $('hf').add(new Option(f)); $('bf').add(new Option(f)); });
 $('hf').value = 'Roboto';
 $('bf').value = 'Open Sans';
+buildFontPicker('hf');
+buildFontPicker('bf');
+syncFontPickers();
 $('bg').value = '#f5f2ea';
 $('tx').value = '#1b261e';
 $('ac').value = '#3a7d44';
 
 render();
+initHome();
 renderLib();
 renderMeanings();
-renderDrive();
 renderInfo();
 route();
 drawSky();
@@ -1785,7 +2085,7 @@ const setLook=k=>{document.documentElement.dataset.look=k;try{localStorage.setIt
 $('infoNav').insertAdjacentHTML('beforebegin',[['white','#fff'],['cream','#faf6ec'],['mist','#dfe9ef']].map(([k,c])=>`<button class="look" type="button" data-k="${k}" title="${k} theme" aria-label="${k} theme" style="background:${c}"></button>`).join(''))
 document.querySelectorAll('.look').forEach(b=>b.onclick=()=>setLook(b.dataset.k))
 try{setLook(localStorage.getItem('look')||'white')}catch(e){}
-const HELP={home:'Open Studio to start. The round dots change the theme.',studio:'Add a photo, or type a color and press Enter. Choose Background, Text or Accent, then tap a color or use the wheel. Keys: Ctrl+K search, R random, Ctrl+S save.',library:'Saved themes stay in this browser. Load, export or delete them.',meanings:'Common associations, not proven effects. They change with culture.',drive:'Nothing syncs by itself. Download library.json and upload it to Google Drive. Restore it with the drop box.'}
+const HELP={home:'Open Studio to start. The round dots change the theme.',studio:'Add a photo, or type a color and press Enter. Choose Background, Text or Accent, then tap a color or use the wheel. Keys: Ctrl+K search, R random, Ctrl+S save.',library:'Saved themes stay in this browser. Load, export or delete them.',meanings:'Common associations, not proven effects. They change with culture.'}
 const pop=document.createElement('div');pop.id='help';pop.hidden=true;document.body.append(pop)
 $('infoNav').onclick=e=>{e.preventDefault();e.stopPropagation();pop.innerHTML=(HELP[location.hash.slice(1)]||HELP.home)+'<small>By Khaled, 2026</small>';pop.hidden=!pop.hidden}
 addEventListener('click',e=>{if(!pop.contains(e.target))pop.hidden=true})
