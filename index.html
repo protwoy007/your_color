@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChromaLab&amp; Design Token Studio by Khaled</title>
+<meta name="description" content="Design Token Studio by Khaled — explore palettes, contrast checks, typography pairings, and exportable design tokens.">
+<meta property="og:title" content="ChromaLab">
+<meta property="og:description" content="Design Token Studio by Khaled — explore palettes, contrast checks, typography pairings, and exportable design tokens.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -664,6 +667,294 @@ body{background-image:none}
 .font-opt small{font:500 10px var(--mono);opacity:.72;flex-shrink:0}
 .font-hint{font-size:11px;color:var(--ink-3);margin-top:2px}
 #help small{display:block;margin-top:10px;opacity:.7}
+
+/* STUDIO CURATED PALETTE VAULT */
+.vault-section{
+  margin-top:34px;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+}
+.vault-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.vault-title-block{min-width:0;max-width:660px}
+.vault-kicker{
+  font:500 12px/1.2 var(--mono);color:var(--ink-3);letter-spacing:.02em;margin-bottom:6px;
+  font-variant-numeric:tabular-nums;
+}
+.vault-title{
+  font:700 clamp(24px,3vw,34px)/1.08 var(--disp);
+  letter-spacing:-.028em;margin:0;color:var(--ink);text-wrap:balance;
+}
+.vault-sub{
+  margin:7px 0 0;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:58ch;
+}
+.vault-surprise-bar{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.vault-surprise-bar button{
+  white-space:nowrap;flex-shrink:0;padding:9px 14px;font-size:12.5px;border-radius:10px;
+}
+.vault-btn-dark{
+  background:#111315;color:#f5f6f7;border-color:#262a2e;
+}
+.vault-btn-dark:hover{
+  background:#1d2126;border-color:#3a4046;color:#fff;
+}
+.vault-btn-light{
+  background:#ffffff;color:#14171a;border-color:var(--line-2);
+}
+.vault-btn-light:hover{
+  background:#f4f3ef;border-color:var(--ink-2);color:#0b0d0e;
+}
+.vault-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 14px;
+  background:rgba(251,249,244,.86);
+  border:1px solid var(--line);
+  border-radius:14px;
+  margin-bottom:14px;
+}
+.vault-seg{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:3px;border-radius:10px;background:var(--ui-3);border:1px solid var(--line);
+}
+.vault-seg button{
+  border:0;background:transparent;color:var(--ink-2);
+  font-size:12px;font-weight:600;padding:6px 12px;border-radius:7px;
+  white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums;
+  transition:background .16s cubic-bezier(.16,1,.3,1),color .16s;
+}
+.vault-seg button:hover{color:var(--ink);background:transparent}
+.vault-seg button.on{
+  background:var(--ui-2);color:var(--ink);
+  box-shadow:0 1px 4px rgba(27,38,30,.1);
+}
+.vault-search-wrap{
+  position:relative;flex:1 1 240px;max-width:340px;min-width:190px;
+}
+.vault-search-wrap svg{
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  color:var(--ink-3);pointer-events:none;
+}
+.vault-search-wrap input{
+  padding:8px 34px 8px 33px;border-radius:9px;font-size:13px;
+  background:var(--ui-2);border:1px solid var(--line);width:100%;
+}
+.vault-clear-q{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:22px;height:22px;padding:0;border:0;background:transparent;
+  color:var(--ink-3);font-size:14px;border-radius:50%;display:none;
+}
+.vault-clear-q.on{display:inline-flex}
+.vault-clear-q:hover{background:var(--ui-3);color:var(--ink)}
+.vault-meta-line{
+  font:500 12px/1 var(--mono);color:var(--ink-3);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.vault-cats{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.vault-cat{
+  background:transparent;border:1px solid transparent;color:var(--ink-2);
+  font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px;
+  white-space:nowrap;flex-shrink:0;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.vault-cat:hover{
+  background:var(--ui-3);color:var(--ink);border-color:var(--line);
+}
+.vault-cat.on{
+  background:var(--ink);color:var(--ui-2);border-color:var(--ink);
+}
+
+/* Active Spotlight Ribbon */
+.vault-spotlight{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;
+  padding:16px 18px;border-radius:14px;margin-bottom:18px;
+  border:1px solid var(--line);
+  transition:background .25s ease,color .25s ease,border-color .25s ease;
+}
+.vault-spot-main{min-width:0}
+.vault-spot-eyebrow{
+  font:500 11.5px/1.2 var(--mono);opacity:.72;margin-bottom:5px;
+  font-variant-numeric:tabular-nums;
+}
+.vault-spot-name{
+  font:700 22px/1.15 var(--disp);letter-spacing:-.02em;margin:0;
+}
+.vault-spot-mood{
+  font-size:13px;opacity:.78;margin-top:4px;
+}
+.vault-spot-actions{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.vault-spot-swatches{
+  display:flex;align-items:center;gap:5px;
+}
+.vault-spot-dot{
+  width:24px;height:24px;border-radius:6px;padding:0;border:1px solid rgba(128,128,128,.28);
+  transition:transform .15s cubic-bezier(.16,1,.3,1);
+}
+.vault-spot-dot:hover{transform:translateY(-2px) scale(1.08)}
+.vault-spot-btn{
+  padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;
+  white-space:nowrap;flex-shrink:0;
+}
+
+/* Grid & Premium Specimen Cards */
+.vault-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(268px,100%),1fr));
+  gap:14px;
+}
+.v-card{
+  position:relative;
+  display:flex;flex-direction:column;
+  background:var(--ui-2);
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .18s cubic-bezier(.16,1,.3,1),border-color .18s,box-shadow .18s;
+}
+.v-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--line-2);
+  box-shadow:0 14px 28px rgba(27,38,30,.1);
+}
+.v-card:focus-visible{
+  outline:2px solid var(--app);
+  outline-offset:2px;
+}
+.v-card.active{
+  border-color:var(--app);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--app) 28%,transparent),0 14px 28px rgba(27,38,30,.09);
+}
+.v-stage{
+  position:relative;
+  padding:15px 15px 13px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  min-height:112px;
+  gap:10px;
+}
+.v-stage-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.v-glyph{
+  font-size:30px;line-height:1;font-weight:700;letter-spacing:-.04em;
+}
+.v-contrast{
+  font:500 10.5px/1 var(--mono);opacity:.72;
+  font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:3px;
+}
+.v-stage-bottom{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.v-mini-lines{
+  display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;
+}
+.v-mini-lines i{
+  display:block;height:3px;border-radius:2px;opacity:.22;
+}
+.v-mini-lines i:first-child{width:68%;opacity:.42}
+.v-mini-lines i:last-child{width:46%}
+.v-mini-cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:4px 10px;border-radius:6px;
+  font:600 10.5px/1.1 var(--sans);white-space:nowrap;flex-shrink:0;
+  letter-spacing:.01em;
+}
+.v-ratio{
+  display:flex;height:20px;width:100%;
+  border-top:1px solid rgba(128,128,128,.16);
+  border-bottom:1px solid rgba(128,128,128,.16);
+}
+.v-ratio button{
+  height:100%;border:0;border-radius:0;padding:0;margin:0;
+  min-width:0;position:relative;
+  transition:opacity .14s,transform .14s;
+}
+.v-ratio button:hover{opacity:.82}
+.v-ratio button::after{
+  content:attr(data-hex);
+  position:absolute;inset:0;display:grid;place-items:center;
+  font:600 9px/1 var(--mono);letter-spacing:.02em;
+  opacity:0;transition:opacity .14s;
+  color:var(--swatch-ink,#fff);
+  background:rgba(0,0,0,.04);
+  overflow:hidden;white-space:nowrap;
+}
+.v-ratio button:hover::after{opacity:1}
+.v-body{
+  padding:12px 14px 12px;
+  display:flex;flex-direction:column;gap:8px;flex:1;
+}
+.v-head-row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+}
+.v-name{
+  font:700 14.5px/1.25 var(--sans);color:var(--ink);
+  letter-spacing:-.015em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.v-idx{
+  font:500 10.5px/1 var(--mono);color:var(--ink-3);
+  font-variant-numeric:tabular-nums;flex-shrink:0;
+}
+.v-meta{
+  font:500 11.5px/1.3 var(--sans);color:var(--ink-2);
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  min-width:0;
+}
+.v-meta .sep{color:var(--line-2)}
+.v-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding-top:8px;margin-top:auto;
+  border-top:1px solid var(--line);
+}
+.v-hexes{
+  font:500 10.5px/1 var(--mono);color:var(--ink-3);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;
+}
+.v-actions{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+}
+.v-act{
+  padding:4px 8px;border-radius:6px;font-size:11px;font-weight:600;
+  border:1px solid var(--line);background:var(--ui);color:var(--ink-2);
+  white-space:nowrap;flex-shrink:0;
+}
+.v-act:hover{
+  background:var(--ui-3);color:var(--ink);border-color:var(--line-2);
+}
+.v-act.primary{
+  background:var(--ink);color:var(--ui-2);border-color:var(--ink);
+}
+.v-act.primary:hover{
+  background:var(--app);color:var(--appon);border-color:var(--app);
+}
+.vault-empty{
+  grid-column:1 / -1;
+  padding:36px 20px;text-align:center;
+  border:1px dashed var(--line-2);border-radius:14px;
+  background:rgba(251,249,244,.65);color:var(--ink-2);
+}
+.vault-empty strong{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
+.vault-more-row{
+  display:flex;justify-content:center;align-items:center;gap:10px;
+  margin-top:20px;
+}
+@media(max-width:760px){
+  .vault-spotlight{grid-template-columns:minmax(0,1fr)}
+  .vault-toolbar{padding:10px}
+  .vault-search-wrap{max-width:none;flex:1 1 100%}
+  .vault-meta-line{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .v-card,.vault-spotlight,.v-ratio button{transition:none}
+}
 </style>
 </head>
 <body>
@@ -902,6 +1193,53 @@ body{background-image:none}
         <pre class="code-box" id="aiPreview" style="max-height:240px;margin:0"></pre>
       </div>
     </div>
+  </div>
+
+  <!-- CURATED 128+ PALETTE VAULT -->
+  <div class="vault-section" id="paletteVault">
+    <div class="vault-head">
+      <div class="vault-title-block">
+        <div class="vault-kicker" id="vaultCountKicker">128 curated combinations · 64 white &amp; light · 64 black &amp; dark</div>
+        <h3 class="vault-title">Curated Color Vault</h3>
+        <p class="vault-sub">Contrast-verified palettes tailored for crisp white and deep black canvases. Click any card to load its colors and matched typography straight into the live studio preview above, or click a bar segment to copy that hex code.</p>
+      </div>
+      <div class="vault-surprise-bar">
+        <button type="button" class="vault-btn-light" id="surpriseLight">Surprise Light</button>
+        <button type="button" class="vault-btn-dark" id="surpriseDark">Surprise Dark</button>
+        <button type="button" class="btn-primary" id="surpriseAny">Surprise Me</button>
+      </div>
+    </div>
+
+    <div class="vault-spotlight" id="vaultSpotlight">
+      <div class="vault-spot-main">
+        <div class="vault-spot-eyebrow" id="spotEyebrow">Active in Studio</div>
+        <div class="vault-spot-name" id="spotName">Forest Canopy</div>
+        <div class="vault-spot-mood" id="spotMood">Grounded organic greens for editorial and eco brands</div>
+      </div>
+      <div class="vault-spot-actions">
+        <div class="vault-spot-swatches" id="spotSwatches"></div>
+        <button type="button" class="vault-spot-btn" id="spotCopyCss">Copy CSS</button>
+        <button type="button" class="vault-spot-btn" id="spotScrollTop">View Preview</button>
+      </div>
+    </div>
+
+    <div class="vault-toolbar">
+      <div class="vault-seg" id="vaultModeSeg" role="tablist" aria-label="Surface mode">
+        <button type="button" data-vmode="all" class="on" role="tab" aria-selected="true">All 128</button>
+        <button type="button" data-vmode="light" role="tab" aria-selected="false">White &amp; Light</button>
+        <button type="button" data-vmode="dark" role="tab" aria-selected="false">Black &amp; Dark</button>
+      </div>
+      <div class="vault-search-wrap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="vaultSearch" placeholder="Search name, mood, font, or #hex..." aria-label="Search curated color combinations">
+        <button type="button" class="vault-clear-q" id="vaultClearQ" aria-label="Clear search">&times;</button>
+      </div>
+      <div class="vault-meta-line" id="vaultShowing">Showing 128 of 128</div>
+    </div>
+
+    <div class="vault-cats" id="vaultCats" role="tablist" aria-label="Palette collections"></div>
+    <div class="vault-grid" id="vaultGrid"></div>
+    <div class="vault-more-row" id="vaultMoreRow" hidden></div>
   </div>
 </section>
 
@@ -1545,26 +1883,151 @@ $('usePaste').onclick = () => {
   toast(`Loaded ${palette.length} HEX colors.`);
 };
 const SURPRISE_PALETTES = [
-  {name:'Forest Canopy',    bg:'#f4f6f0', tx:'#1a281d', ac:'#2f6f3e', pal:['#f4f6f0','#1a281d','#2f6f3e','#6a994e','#a7c957','#8d6a4f']},
-  {name:'Ocean Mist',       bg:'#f1f6f9', tx:'#102533', ac:'#0e7490', pal:['#f1f6f9','#102533','#0e7490','#38bdf8','#64748b','#dbeafe']},
-  {name:'Autumn Maple',     bg:'#faf4ec', tx:'#2b1914', ac:'#b8432b', pal:['#faf4ec','#2b1914','#b8432b','#d97706','#eab308','#6d4c41']},
-  {name:'Desert Dune',      bg:'#f7f1e3', tx:'#2c2117', ac:'#b56547', pal:['#f7f1e3','#2c2117','#b56547','#d4a373','#7f5539','#e6ccb2']},
-  {name:'Nordic Pine',      bg:'#eef2f1', tx:'#162321', ac:'#1f6f5f', pal:['#eef2f1','#162321','#1f6f5f','#52b788','#8da9a3','#d8e2dc']},
-  {name:'Sakura Breeze',    bg:'#fdf6f8', tx:'#2f1b24', ac:'#c24172', pal:['#fdf6f8','#2f1b24','#c24172','#f472b6','#fbcfe8','#7d5a6a']},
-  {name:'Twilight Cedar',   bg:'#141c17', tx:'#eef2ec', ac:'#76c893', pal:['#141c17','#1e2b23','#eef2ec','#76c893','#3a7d44','#d9ed92']},
-  {name:'Midnight Lagoon',  bg:'#0e1720', tx:'#eaf4fa', ac:'#38bdf8', pal:['#0e1720','#162636','#eaf4fa','#38bdf8','#0ea5e9','#818cf8']},
-  {name:'Espresso Roast',   bg:'#1b1411', tx:'#f6eee4', ac:'#d99b52', pal:['#1b1411','#2b201a','#f6eee4','#d99b52','#b56547','#a68a64']},
-  {name:'Plum Dusk',        bg:'#191321', tx:'#f4eef8', ac:'#c084fc', pal:['#191321','#261d33','#f4eef8','#c084fc','#8b5cf6','#f472b6']},
-  {name:'Meadow Morning',   bg:'#f7faf1', tx:'#1d2b16', ac:'#4d7c0f', pal:['#f7faf1','#1d2b16','#4d7c0f','#84cc16','#fde047','#65a30d']},
-  {name:'Coastal Slate',    bg:'#f2f5f7', tx:'#1e293b', ac:'#2563eb', pal:['#f2f5f7','#1e293b','#2563eb','#0ea5e9','#64748b','#cbd5e1']},
-  {name:'Lavender Field',   bg:'#f6f4fb', tx:'#221933', ac:'#6d28d9', pal:['#f6f4fb','#221933','#6d28d9','#a78bfa','#ddd6fe','#4c1d95']},
-  {name:'Matcha Cream',     bg:'#f5f6ed', tx:'#1e2618', ac:'#557a3c', pal:['#f5f6ed','#1e2618','#557a3c','#8fb339','#dce4c7','#6f5e53']},
-  {name:'Terracotta Clay',  bg:'#faf3ee', tx:'#2b1a14', ac:'#c2593f', pal:['#faf3ee','#2b1a14','#c2593f','#e07a5f','#3d405b','#f2cc8f']},
-  {name:'Deep Emerald',     bg:'#0f1e18', tx:'#eaf5ef', ac:'#34d399', pal:['#0f1e18','#183026','#eaf5ef','#34d399','#10b981','#a7f3d0']},
-  {name:'Sunlit Lemon',     bg:'#fcfbf2', tx:'#262312', ac:'#ca8a04', pal:['#fcfbf2','#262312','#ca8a04','#eab308','#4d7c0f','#fef08a']},
-  {name:'Berry Orchard',    bg:'#faf2f5', tx:'#2b141e', ac:'#9d174d', pal:['#faf2f5','#2b141e','#9d174d','#db2777','#fbcfe8','#3f6212']},
-  {name:'Bamboo Garden',    bg:'#f0f4ee', tx:'#1c2419', ac:'#3f6212', pal:['#f0f4ee','#1c2419','#3f6212','#65a30d','#b7c99b','#78716c']},
-  {name:'Stormy Horizon',   bg:'#13181f', tx:'#e9eff6', ac:'#60a5fa', pal:['#13181f','#1e2631','#e9eff6','#60a5fa','#2dd4bf','#94a3b8']}
+  // First 4 preserved verbatim so Home mood pills stay unchanged
+  {name:'Forest Canopy',    mode:'light', cat:'Botanical',   mood:'Grounded woodland serenity',           hf:'Fraunces',            bf:'Plus Jakarta Sans', bg:'#f4f6f0', tx:'#1a281d', ac:'#2f6f3e', pal:['#f4f6f0','#1a281d','#2f6f3e','#6a994e','#a7c957','#8d6a4f']},
+  {name:'Ocean Mist',       mode:'light', cat:'Botanical',   mood:'Coastal air and crisp clarity',        hf:'Plus Jakarta Sans',   bf:'Inter',             bg:'#f1f6f9', tx:'#102533', ac:'#0e7490', pal:['#f1f6f9','#102533','#0e7490','#38bdf8','#64748b','#dbeafe']},
+  {name:'Autumn Maple',     mode:'light', cat:'Botanical',   mood:'Warm seasonal harvest tones',          hf:'Playfair Display',    bf:'Lora',              bg:'#faf4ec', tx:'#2b1914', ac:'#b8432b', pal:['#faf4ec','#2b1914','#b8432b','#d97706','#eab308','#6d4c41']},
+  {name:'Desert Dune',      mode:'light', cat:'Editorial',   mood:'Sun-baked sandstone minimalism',       hf:'Fraunces',            bf:'DM Sans',           bg:'#f7f1e3', tx:'#2c2117', ac:'#b56547', pal:['#f7f1e3','#2c2117','#b56547','#d4a373','#7f5539','#e6ccb2']},
+
+  // WHITE & LIGHT BACKGROUND — LUXURY & EDITORIAL (20)
+  {name:'Obsidian Champagne',   mode:'light', cat:'Luxury',    mood:'Quiet luxury executive polish',        hf:'Playfair Display',    bf:'Plus Jakarta Sans', bg:'#fbfbfa', tx:'#111110', ac:'#8c7242', pal:['#fbfbfa','#ffffff','#111110','#8c7242','#c8b796','#8c8881']},
+  {name:'Modernist Crimson',    mode:'light', cat:'Editorial', mood:'Print magazine stark authority',       hf:'Playfair Display',    bf:'Work Sans',         bg:'#f7f7f6', tx:'#0a0a0a', ac:'#9b1c1c', pal:['#f7f7f6','#ffffff','#0a0a0a','#9b1c1c','#6b7280','#d6d3d1']},
+  {name:'Executive Navy Bone',  mode:'light', cat:'Luxury',    mood:'Heritage finance and advisory',        hf:'Lora',                bf:'Plus Jakarta Sans', bg:'#f9f8f6', tx:'#0f172a', ac:'#9a4d0e', pal:['#f9f8f6','#ffffff','#0f172a','#9a4d0e','#64748b','#e2e8f0']},
+  {name:'Curator Emerald',      mode:'light', cat:'Luxury',    mood:'Gallery wealth and sharp precision',   hf:'Fraunces',            bf:'Manrope',           bg:'#ffffff', tx:'#131d27', ac:'#047857', pal:['#ffffff','#f6faf8','#131d27','#047857','#94a3b8','#ecfdf5']},
+  {name:'Alabaster Espresso',   mode:'light', cat:'Luxury',    mood:'Warm atelier and leather craft',       hf:'Playfair Display',    bf:'DM Sans',           bg:'#faf8f5', tx:'#231a14', ac:'#6f4e37', pal:['#faf8f5','#ffffff','#231a14','#6f4e37','#b6997e','#8a7e75']},
+  {name:'Vellum Oxblood',       mode:'light', cat:'Editorial', mood:'Rare books and heritage press',        hf:'Merriweather',        bf:'Source Sans 3',     bg:'#fcfaf7', tx:'#1f1415', ac:'#7f1d1d', pal:['#fcfaf7','#f4efe9','#1f1415','#7f1d1d','#b45309','#a8a29e']},
+  {name:'Ivory Sapphire',       mode:'light', cat:'Luxury',    mood:'Haute horology and private banking',   hf:'Playfair Display',    bf:'Inter',             bg:'#ffffff', tx:'#111827', ac:'#1d4ed8', pal:['#ffffff','#f5f7fb','#111827','#1d4ed8','#60a5fa','#cbd5e1']},
+  {name:'Porcelain Plum',       mode:'light', cat:'Luxury',    mood:'Perfume house and soft opulence',      hf:'Fraunces',            bf:'DM Sans',           bg:'#fdfcfd', tx:'#221426', ac:'#7e22ce', pal:['#fdfcfd','#f5f1f7','#221426','#7e22ce','#c084fc','#d8b4fe']},
+  {name:'Silk & Graphite',      mode:'light', cat:'Editorial', mood:'Architectural monograph restraint',    hf:'Plus Jakarta Sans',   bf:'Inter',             bg:'#fcfcfc', tx:'#171717', ac:'#404040', pal:['#fcfcfc','#f3f3f3','#171717','#404040','#737373','#e5e5e5']},
+  {name:'Parchment Bronze',     mode:'light', cat:'Luxury',    mood:'Sculptural warmth and gallery calm',   hf:'Lora',                bf:'Manrope',           bg:'#f8f4ed', tx:'#1e1914', ac:'#8a5a2b', pal:['#f8f4ed','#ffffff','#1e1914','#8a5a2b','#c9a27b','#78716c']},
+  {name:'Cotton & Cobalt',      mode:'light', cat:'Editorial', mood:'Art book ink on crisp cotton',         hf:'Bricolage Grotesque', bf:'Plus Jakarta Sans', bg:'#ffffff', tx:'#0f172a', ac:'#1e40af', pal:['#ffffff','#f4f6fb','#0f172a','#1e40af','#93c5fd','#64748b']},
+  {name:'Chalk & Vermilion',    mode:'light', cat:'Editorial', mood:'Bold monograph headline punch',        hf:'Montserrat',          bf:'Source Sans 3',     bg:'#fbfaf8', tx:'#161514', ac:'#c83e2b', pal:['#fbfaf8','#f1eee9','#161514','#c83e2b','#e7a599','#57534e']},
+  {name:'Linen & Pine',         mode:'light', cat:'Luxury',    mood:'Country club tailoring and calm',      hf:'Playfair Display',    bf:'DM Sans',           bg:'#f9f8f3', tx:'#17211c', ac:'#1f4e3d', pal:['#f9f8f3','#ffffff','#17211c','#1f4e3d','#9cb3a6','#71717a']},
+  {name:'Pearl & Burgundy',     mode:'light', cat:'Luxury',    mood:'Fine wine cellar and vintage press',   hf:'Lora',                bf:'Inter',             bg:'#fefefe', tx:'#1d1115', ac:'#881337', pal:['#fefefe','#f8f4f6','#1d1115','#881337','#be123c','#9ca3af']},
+  {name:'Gesso & Ochre',        mode:'light', cat:'Editorial', mood:'Contemporary museum catalog',          hf:'Fraunces',            bf:'Work Sans',         bg:'#faf8f2', tx:'#1c1b18', ac:'#9a6700', pal:['#faf8f2','#ffffff','#1c1b18','#9a6700','#d4a72c','#706c64']},
+  {name:'Marble & Slate',       mode:'light', cat:'Luxury',    mood:'Italian stone and clean structure',    hf:'Plus Jakarta Sans',   bf:'Manrope',           bg:'#fcfcfd', tx:'#121417', ac:'#334155', pal:['#fcfcfd','#f1f3f6','#121417','#334155','#64748b','#dbe0e7']},
+  {name:'Travertine Rose',      mode:'light', cat:'Luxury',    mood:'Minimalist beauty and skincare',       hf:'Playfair Display',    bf:'DM Sans',           bg:'#fdf9f7', tx:'#261918', ac:'#9d4c55', pal:['#fdf9f7','#ffffff','#261918','#9d4c55','#d8a7ad','#7f7372']},
+  {name:'Gazette Amber',        mode:'light', cat:'Editorial', mood:'Investigative broadsheet warmth',      hf:'Merriweather',        bf:'Inter',             bg:'#ffffff', tx:'#141414', ac:'#b45309', pal:['#ffffff','#f6f5f2','#141414','#b45309','#f59e0b','#525252']},
+  {name:'Paper & Teal Ink',     mode:'light', cat:'Editorial', mood:'Academic journal crisp authority',     hf:'Lora',                bf:'Source Sans 3',     bg:'#fefefe', tx:'#0f1e21', ac:'#0f766e', pal:['#fefefe','#f2f7f7','#0f1e21','#0f766e','#5eead4','#475569']},
+  {name:'Atelier Sienna',       mode:'light', cat:'Editorial', mood:'Hand-bound design studio warmth',      hf:'Fraunces',            bf:'Plus Jakarta Sans', bg:'#faf6f0', tx:'#211610', ac:'#9a3412', pal:['#faf6f0','#f3ece2','#211610','#9a3412','#ea580c','#78716c']},
+
+  // WHITE & LIGHT BACKGROUND — SWISS, NORDIC & JAPANESE MINIMAL (18)
+  {name:'Swiss Grid Red',       mode:'light', cat:'Minimal',   mood:'International typographic clarity',    hf:'Space Grotesk',       bf:'Inter',             bg:'#ffffff', tx:'#18181b', ac:'#e11d48', pal:['#ffffff','#f4f4f5','#18181b','#e11d48','#71717a','#e4e4e7']},
+  {name:'Fjord Mist',           mode:'light', cat:'Minimal',   mood:'Scandinavian morning air',             hf:'DM Sans',             bf:'Inter',             bg:'#f3f5f4', tx:'#1f2a30', ac:'#3b5d68', pal:['#f3f5f4','#ffffff','#1f2a30','#3b5d68','#8fa5ab','#cfd8d6']},
+  {name:'Kyoto Wabi-Sabi',      mode:'light', cat:'Minimal',   mood:'Unbleached paper and cedar calm',      hf:'Lora',                bf:'DM Sans',           bg:'#fbfbfa', tx:'#1a1a18', ac:'#546030', pal:['#fbfbfa','#f0efea','#1a1a18','#546030','#a3a88a','#d3d0c7']},
+  {name:'Gallery Greige',       mode:'light', cat:'Minimal',   mood:'Architectural white space poise',      hf:'Outfit',              bf:'Inter',             bg:'#f8fafc', tx:'#121316', ac:'#4b5563', pal:['#f8fafc','#ffffff','#121316','#4b5563','#94a3b8','#e2e8f0']},
+  {name:'Bauhaus Signal',       mode:'light', cat:'Minimal',   mood:'Primary geometry on pure white',       hf:'Space Grotesk',       bf:'Work Sans',         bg:'#ffffff', tx:'#111111', ac:'#1d4ed8', pal:['#ffffff','#f5f5f4','#111111','#1d4ed8','#dc2626','#eab308']},
+  {name:'Tokyo Vermilion',      mode:'light', cat:'Minimal',   mood:'Seal-stamp red on rice paper',         hf:'Plus Jakarta Sans',   bf:'Inter',             bg:'#fcfbf9', tx:'#181818', ac:'#c2272d', pal:['#fcfbf9','#f4f1ec','#181818','#c2272d','#8f8c84','#e5e2dc']},
+  {name:'Copenhagen Sand',      mode:'light', cat:'Minimal',   mood:'Nordic plaster and deep ink',          hf:'Manrope',             bf:'Inter',             bg:'#f7f5f0', tx:'#1d242b', ac:'#2c4257', pal:['#f7f5f0','#ffffff','#1d242b','#2c4257','#b9afa0','#e4dfd4']},
+  {name:'Zurich Cobalt',        mode:'light', cat:'Minimal',   mood:'Precision poster grid blue',           hf:'Space Grotesk',       bf:'DM Sans',           bg:'#ffffff', tx:'#0c0f14', ac:'#0047ab', pal:['#ffffff','#f2f4f8','#0c0f14','#0047ab','#4d7fc4','#d9e0ea']},
+  {name:'Stockholm Rust',       mode:'light', cat:'Minimal',   mood:'Painted timber meets soft daylight',   hf:'Outfit',              bf:'Source Sans 3',     bg:'#f9f7f4', tx:'#1f2124', ac:'#9f3f26', pal:['#f9f7f4','#ffffff','#1f2124','#9f3f26','#c98976','#ddd9d2']},
+  {name:'Osaka Concrete',       mode:'light', cat:'Minimal',   mood:'Poured concrete and calm indigo',      hf:'Manrope',             bf:'Work Sans',         bg:'#f4f5f6', tx:'#17191c', ac:'#3730a3', pal:['#f4f5f6','#ffffff','#17191c','#3730a3','#9ca3af','#dde0e4']},
+  {name:'Helsinki Birch',       mode:'light', cat:'Minimal',   mood:'Pale wood and crisp harbor blue',      hf:'DM Sans',             bf:'Plus Jakarta Sans', bg:'#fbfaf7', tx:'#1b2226', ac:'#275a75', pal:['#fbfaf7','#f2efe8','#1b2226','#275a75','#d8cbb8','#6d7d87']},
+  {name:'Shibuya Mono',         mode:'light', cat:'Minimal',   mood:'Sharp black-and-white clarity',        hf:'Bricolage Grotesque', bf:'Inter',             bg:'#ffffff', tx:'#0a0a0a', ac:'#000000', pal:['#ffffff','#f5f5f5','#0a0a0a','#262626','#737373','#e5e5e5']},
+  {name:'Oslo Pine Mist',       mode:'light', cat:'Minimal',   mood:'Clean northern forest hush',           hf:'Manrope',             bf:'Source Sans 3',     bg:'#f6f8f6', tx:'#15201a', ac:'#2d5a43', pal:['#f6f8f6','#ffffff','#15201a','#2d5a43','#7e9e8c','#dce3dd']},
+  {name:'Antwerp Linen',        mode:'light', cat:'Minimal',   mood:'Tailored runway monochrome',           hf:'Raleway',             bf:'DM Sans',           bg:'#fbfaf8', tx:'#1c1c1a', ac:'#524c42', pal:['#fbfaf8','#f0ede7','#1c1c1a','#524c42','#a39b8e','#e2ddd3']},
+  {name:'Aarhus Ochre',         mode:'light', cat:'Minimal',   mood:'Soft ceramic and muted mustard',       hf:'Outfit',              bf:'Plus Jakarta Sans', bg:'#faf9f5', tx:'#1d1d1b', ac:'#8c6208', pal:['#faf9f5','#ffffff','#1d1d1b','#8c6208','#d9b65f','#e5e2d8']},
+  {name:'Milan Paper',          mode:'light', cat:'Minimal',   mood:'Furniture catalog crisp balance',      hf:'Plus Jakarta Sans',   bf:'DM Sans',           bg:'#fcfcfb', tx:'#161614', ac:'#6e3b2e', pal:['#fcfcfb','#f3f2ee','#161614','#6e3b2e','#c4a399','#e5e3dc']},
+  {name:'Seoul Cloud',          mode:'light', cat:'Minimal',   mood:'Airy skincare glass clarity',          hf:'Outfit',              bf:'Inter',             bg:'#ffffff', tx:'#1a1d24', ac:'#4f46e5', pal:['#ffffff','#f5f6fa','#1a1d24','#4f46e5','#c7d2fe','#6b7280']},
+  {name:'Nordic Glacier',       mode:'light', cat:'Minimal',   mood:'Frosted light and slate precision',    hf:'DM Sans',             bf:'Manrope',           bg:'#f7fafc', tx:'#0f172a', ac:'#0369a1', pal:['#f7fafc','#ffffff','#0f172a','#0369a1','#7dd3fc','#cbd5e1']},
+
+  // WHITE & LIGHT BACKGROUND — MODERN SAAS, FINTECH & PRODUCT (12)
+  {name:'Stripe Iris',          mode:'light', cat:'SaaS',      mood:'Trustworthy modern payment clarity',   hf:'Plus Jakarta Sans',   bf:'Inter',             bg:'#ffffff', tx:'#0a2540', ac:'#635bff', pal:['#ffffff','#f6f9fc','#0a2540','#635bff','#00d4ff','#8792a2']},
+  {name:'Linear Paper',         mode:'light', cat:'SaaS',      mood:'Precision issue-tracker calm',         hf:'Inter',               bf:'Inter',             bg:'#fcfcfd', tx:'#18181b', ac:'#5e6ad2', pal:['#fcfcfd','#f4f4f6','#18181b','#5e6ad2','#a1a1aa','#e4e4e7']},
+  {name:'Vercel Geist Light',   mode:'light', cat:'SaaS',      mood:'Ultra-sharp developer minimalism',     hf:'Space Grotesk',       bf:'Inter',             bg:'#ffffff', tx:'#000000', ac:'#0070f3', pal:['#ffffff','#fafafa','#000000','#0070f3','#666666','#eaeaea']},
+  {name:'Teal Ledger',          mode:'light', cat:'SaaS',      mood:'Clean accounting and fintech trust',   hf:'Manrope',             bf:'Inter',             bg:'#ffffff', tx:'#0f2326', ac:'#0d7377', pal:['#ffffff','#f2f8f8','#0f2326','#0d7377','#32e0c4','#cbd5e1']},
+  {name:'Cobalt Precision',     mode:'light', cat:'SaaS',      mood:'Enterprise analytics clarity',         hf:'Plus Jakarta Sans',   bf:'Source Sans 3',     bg:'#f8fafd', tx:'#0d1b2a', ac:'#1d4ed8', pal:['#f8fafd','#ffffff','#0d1b2a','#1d4ed8','#3b82f6','#dbeafe']},
+  {name:'Signal Coral',         mode:'light', cat:'SaaS',      mood:'Energetic product launch warmth',      hf:'Bricolage Grotesque', bf:'DM Sans',           bg:'#ffffff', tx:'#18181b', ac:'#d93829', pal:['#ffffff','#f9f7f6','#18181b','#d93829','#fb7185','#e4e4e7']},
+  {name:'Sovereign Fintech',    mode:'light', cat:'SaaS',      mood:'Modern banking emerald and ink',       hf:'Outfit',              bf:'Inter',             bg:'#ffffff', tx:'#0b1914', ac:'#056b46', pal:['#ffffff','#f3f8f5','#0b1914','#056b46','#34d399','#d1fae5']},
+  {name:'Amber Metrics',        mode:'light', cat:'SaaS',      mood:'Bright BI dashboard focus',            hf:'DM Sans',             bf:'Inter',             bg:'#fefefe', tx:'#1c1917', ac:'#b45309', pal:['#fefefe','#f8f6f2','#1c1917','#b45309','#fbbf24','#e7e5e4']},
+  {name:'Cerulean Cloud',       mode:'light', cat:'SaaS',      mood:'Crisp infrastructure platform feel',   hf:'Space Grotesk',       bf:'Plus Jakarta Sans', bg:'#f7fbff', tx:'#0c2038', ac:'#0284c7', pal:['#f7fbff','#ffffff','#0c2038','#0284c7','#38bdf8','#bae6fd']},
+  {name:'Ultraviolet Docs',     mode:'light', cat:'SaaS',      mood:'Modern AI docs and knowledge base',    hf:'Plus Jakarta Sans',   bf:'Inter',             bg:'#fcfbff', tx:'#171128', ac:'#6d28d9', pal:['#fcfbff','#f4f1fc','#171128','#6d28d9','#a78bfa','#ddd6fe']},
+  {name:'Mint Console',         mode:'light', cat:'SaaS',      mood:'Fresh health and habit software',      hf:'Manrope',             bf:'DM Sans',           bg:'#ffffff', tx:'#10211a', ac:'#047857', pal:['#ffffff','#f1f9f5','#10211a','#047857','#6ee7b7','#cbd5e1']},
+  {name:'Slate Ops',            mode:'light', cat:'SaaS',      mood:'Dependable internal tooling',          hf:'Work Sans',           bf:'Inter',             bg:'#f9fafb', tx:'#111827', ac:'#374151', pal:['#f9fafb','#ffffff','#111827','#374151','#6b7280','#e5e7eb']},
+
+  // WHITE & LIGHT BACKGROUND — BOTANICAL & ORGANIC (10)
+  {name:'Nordic Pine',          mode:'light', cat:'Botanical', mood:'Crisp evergreen calm',                 hf:'Fraunces',            bf:'Plus Jakarta Sans', bg:'#eef2f1', tx:'#162321', ac:'#1f6f5f', pal:['#eef2f1','#162321','#1f6f5f','#52b788','#8da9a3','#d8e2dc']},
+  {name:'Sakura Breeze',        mode:'light', cat:'Botanical', mood:'Spring blossom softness',              hf:'Playfair Display',    bf:'DM Sans',           bg:'#fdf6f8', tx:'#2f1b24', ac:'#b82d63', pal:['#fdf6f8','#2f1b24','#b82d63','#f472b6','#fbcfe8','#7d5a6a']},
+  {name:'Meadow Morning',       mode:'light', cat:'Botanical', mood:'Dewy sunlit grass energy',             hf:'Bricolage Grotesque', bf:'Nunito',            bg:'#f7faf1', tx:'#1d2b16', ac:'#3f6f0a', pal:['#f7faf1','#1d2b16','#3f6f0a','#84cc16','#fde047','#65a30d']},
+  {name:'Coastal Slate',        mode:'light', cat:'Botanical', mood:'Sea glass and clean tide',             hf:'Plus Jakarta Sans',   bf:'Inter',             bg:'#f2f5f7', tx:'#1e293b', ac:'#2563eb', pal:['#f2f5f7','#1e293b','#2563eb','#0ea5e9','#64748b','#cbd5e1']},
+  {name:'Lavender Field',       mode:'light', cat:'Botanical', mood:'Soft botanical twilight mist',         hf:'Lora',                bf:'DM Sans',           bg:'#f6f4fb', tx:'#221933', ac:'#6d28d9', pal:['#f6f4fb','#221933','#6d28d9','#a78bfa','#ddd6fe','#4c1d95']},
+  {name:'Matcha Cream',         mode:'light', cat:'Botanical', mood:'Tea house warmth and harmony',         hf:'Fraunces',            bf:'Manrope',           bg:'#f5f6ed', tx:'#1e2618', ac:'#4a6d33', pal:['#f5f6ed','#1e2618','#4a6d33','#8fb339','#dce4c7','#6f5e53']},
+  {name:'Terracotta Clay',      mode:'light', cat:'Botanical', mood:'Sun-warmed artisan pottery',           hf:'Fraunces',            bf:'DM Sans',           bg:'#faf3ee', tx:'#2b1a14', ac:'#a84730', pal:['#faf3ee','#2b1a14','#a84730','#e07a5f','#3d405b','#f2cc8f']},
+  {name:'Sunlit Lemon',         mode:'light', cat:'Botanical', mood:'Bright citrus editorial cheer',        hf:'Outfit',              bf:'Work Sans',         bg:'#fcfbf2', tx:'#262312', ac:'#8f6303', pal:['#fcfbf2','#262312','#8f6303','#eab308','#4d7c0f','#fef08a']},
+  {name:'Berry Orchard',        mode:'light', cat:'Botanical', mood:'Rich botanical fruit contrast',        hf:'Playfair Display',    bf:'Source Sans 3',     bg:'#faf2f5', tx:'#2b141e', ac:'#9d174d', pal:['#faf2f5','#2b141e','#9d174d','#db2777','#fbcfe8','#3f6212']},
+  {name:'Bamboo Garden',        mode:'light', cat:'Botanical', mood:'Quiet courtyard foliage',              hf:'Lora',                bf:'Plus Jakarta Sans', bg:'#f0f4ee', tx:'#1c2419', ac:'#3f6212', pal:['#f0f4ee','#1c2419','#3f6212','#65a30d','#b7c99b','#78716c']},
+
+  // BLACK & DARK BACKGROUND — ICONIC DEV & DESIGN SYSTEMS (18)
+  {name:'Catppuccin Mocha',     mode:'dark',  cat:'Dev Classic', mood:'Velvet pastel low-fatigue dark',     hf:'Space Grotesk',       bf:'Inter',             bg:'#1e1e2e', tx:'#cdd6f4', ac:'#cba6f7', pal:['#1e1e2e','#313244','#cdd6f4','#cba6f7','#89b4fa','#a6e3a1']},
+  {name:'Tokyo Night',          mode:'dark',  cat:'Dev Classic', mood:'Midnight rain and glowing signs',    hf:'JetBrains Mono',      bf:'Inter',             bg:'#1a1b26', tx:'#c0caf5', ac:'#7aa2f7', pal:['#1a1b26','#24283b','#c0caf5','#7aa2f7','#bb9af7','#7dcfff']},
+  {name:'Dracula Classic',      mode:'dark',  cat:'Dev Classic', mood:'High-contrast gothic vibrancy',      hf:'Space Grotesk',       bf:'Inter',             bg:'#282a36', tx:'#f8f8f2', ac:'#bd93f9', pal:['#282a36','#44475a','#f8f8f2','#bd93f9','#ff79c6','#50fa7b']},
+  {name:'Linear Obsidian',      mode:'dark',  cat:'Dev Classic', mood:'Razor-sharp near-black craft',       hf:'Inter',               bf:'Inter',             bg:'#08090a', tx:'#f7f8f8', ac:'#5e6ad2', pal:['#08090a','#141516','#f7f8f8','#5e6ad2','#8a8f98','#282b30']},
+  {name:'Vercel Geist Dark',    mode:'dark',  cat:'Dev Classic', mood:'Absolute black engineering stark',   hf:'Space Grotesk',       bf:'Inter',             bg:'#000000', tx:'#ededed', ac:'#0070f3', pal:['#000000','#111111','#ededed','#0070f3','#888888','#333333']},
+  {name:'Raycast Ember',        mode:'dark',  cat:'Dev Classic', mood:'Keyboard speed and coral heat',      hf:'Plus Jakarta Sans',   bf:'Inter',             bg:'#121212', tx:'#f4f4f5', ac:'#ff5c33', pal:['#121212','#1c1c1c','#f4f4f5','#ff5c33','#a855f7','#888888']},
+  {name:'Nord Polar Night',     mode:'dark',  cat:'Dev Classic', mood:'Arctic calm blue-slate precision',   hf:'DM Sans',             bf:'Inter',             bg:'#2e3440', tx:'#eceff4', ac:'#88c0d0', pal:['#2e3440','#3b4252','#eceff4','#88c0d0','#81a1c1','#a3be8c']},
+  {name:'Gruvbox Dark Hard',    mode:'dark',  cat:'Dev Classic', mood:'Warm analog phosphor nostalgia',     hf:'JetBrains Mono',      bf:'Work Sans',         bg:'#1d2021', tx:'#ebdbb2', ac:'#fabd2f', pal:['#1d2021','#282828','#ebdbb2','#fabd2f','#fe8019','#b8bb26']},
+  {name:'Rosé Pine',            mode:'dark',  cat:'Dev Classic', mood:'Soho dawn haze and rose ink',       hf:'Fraunces',            bf:'DM Sans',           bg:'#191724', tx:'#e0def4', ac:'#ebbcba', pal:['#191724','#26233a','#e0def4','#ebbcba','#c4a7e7','#9ccfd8']},
+  {name:'Kanagawa Wave',        mode:'dark',  cat:'Dev Classic', mood:'Woodblock ocean indigo depth',       hf:'Lora',                bf:'Source Sans 3',     bg:'#1f1f28', tx:'#dcd7ba', ac:'#7e9cd8', pal:['#1f1f28','#2a2a37','#dcd7ba','#7e9cd8','#957fb8','#e6c384']},
+  {name:'Ayu Mirage',           mode:'dark',  cat:'Dev Classic', mood:'Crisp twilight amber highlights',    hf:'Outfit',              bf:'Inter',             bg:'#1f2430', tx:'#cccac2', ac:'#ffcc66', pal:['#1f2430','#242936','#cccac2','#ffcc66','#73d0ff','#f28779']},
+  {name:'Everforest Dark',      mode:'dark',  cat:'Dev Classic', mood:'Soft mossy terminal comfort',        hf:'Lora',                bf:'DM Sans',           bg:'#232a2e', tx:'#d3c6aa', ac:'#a7c080', pal:['#232a2e','#2d353b','#d3c6aa','#a7c080','#83c092','#e69875']},
+  {name:'One Dark Pro',         mode:'dark',  cat:'Dev Classic', mood:'Balanced studio sky and slate',      hf:'Space Grotesk',       bf:'Inter',             bg:'#21252b', tx:'#abb2bf', ac:'#61afef', pal:['#21252b','#282c34','#abb2bf','#61afef','#c678dd','#98c379']},
+  {name:'Solarized Dark',       mode:'dark',  cat:'Dev Classic', mood:'Engineered precision teal dusk',     hf:'JetBrains Mono',      bf:'Source Sans 3',     bg:'#002b36', tx:'#eee8d5', ac:'#2aa198', pal:['#002b36','#073642','#eee8d5','#2aa198','#268bd2','#b58900']},
+  {name:'GitHub Dark',          mode:'dark',  cat:'Dev Classic', mood:'Clean collaborative ink on steel',   hf:'Inter',               bf:'Inter',             bg:'#0d1117', tx:'#e6edf3', ac:'#58a6ff', pal:['#0d1117','#161b22','#e6edf3','#58a6ff','#3fb950','#8b949e']},
+  {name:'SynthWave Nocturne',   mode:'dark',  cat:'Dev Classic', mood:'Retro arcade violet glow',           hf:'Space Grotesk',       bf:'Manrope',           bg:'#140e24', tx:'#f5ecff', ac:'#ff6ad5', pal:['#140e24','#22173d','#f5ecff','#ff6ad5','#36f9f6','#fede5d']},
+  {name:'Palenight Studio',     mode:'dark',  cat:'Dev Classic', mood:'Muted indigo IDE harmony',           hf:'Plus Jakarta Sans',   bf:'Inter',             bg:'#1f2233', tx:'#bfc7d5', ac:'#82aaff', pal:['#1f2233','#292d3e','#bfc7d5','#82aaff','#c792ea','#c3e88d']},
+  {name:'Flexoki Black',        mode:'dark',  cat:'Dev Classic', mood:'Inky warm paper inverted dark',      hf:'Fraunces',            bf:'Inter',             bg:'#100f0f', tx:'#cecdc3', ac:'#d0a215', pal:['#100f0f','#1c1b1a','#cecdc3','#d0a215','#879a39','#4385be']},
+
+  // BLACK & DARK BACKGROUND — LUXURY OBSIDIAN, GOLD & JEWEL (18)
+  {name:'Sovereign Emerald',    mode:'dark',  cat:'Luxury',    mood:'Private vault gold and deep jade',   hf:'Playfair Display',    bf:'Plus Jakarta Sans', bg:'#0b0c10', tx:'#eaeaea', ac:'#f4d06f', pal:['#0b0c10','#13161c','#eaeaea','#f4d06f','#10b981','#0a5c36']},
+  {name:'Cyber Opal Gold',      mode:'dark',  cat:'Luxury',    mood:'Opulent gold on true vantablack',    hf:'Bricolage Grotesque', bf:'Inter',             bg:'#050505', tx:'#f4f4f2', ac:'#ffd700', pal:['#050505','#0e1411','#f4f4f2','#ffd700','#00df89','#c5a059']},
+  {name:'Royal Jewel Box',      mode:'dark',  cat:'Luxury',    mood:'Velvet emerald and warm gilt',       hf:'Playfair Display',    bf:'DM Sans',           bg:'#080809', tx:'#f3f4f6', ac:'#f3c653', pal:['#080809','#121614','#f3f4f6','#f3c653','#043927','#2ee993']},
+  {name:'Black Tie Champagne',  mode:'dark',  cat:'Luxury',    mood:'Gala minimalism and soft bullion',   hf:'Playfair Display',    bf:'Manrope',           bg:'#0a0a0a', tx:'#f5f2eb', ac:'#d4b47c', pal:['#0a0a0a','#161513','#f5f2eb','#d4b47c','#8e7c5b','#3f3b34']},
+  {name:'Noir Vermilion',       mode:'dark',  cat:'Luxury',    mood:'Cinema title red on pitch black',    hf:'Fraunces',            bf:'Inter',             bg:'#09090b', tx:'#fafaf9', ac:'#ef4444', pal:['#09090b','#18181b','#fafaf9','#ef4444','#7f1d1d','#a1a1aa']},
+  {name:'Onyx & Platinum',      mode:'dark',  cat:'Luxury',    mood:'Architectural monochrome prestige',  hf:'Plus Jakarta Sans',   bf:'Inter',             bg:'#070708', tx:'#f4f4f5', ac:'#d4d4d8', pal:['#070708','#141417','#f4f4f5','#d4d4d8','#71717a','#27272a']},
+  {name:'Obsidian Rose Gold',   mode:'dark',  cat:'Luxury',    mood:'Jewelry atelier warm shimmer',       hf:'Playfair Display',    bf:'DM Sans',           bg:'#0c0a0b', tx:'#f5eff0', ac:'#e6a49a', pal:['#0c0a0b','#1a1517','#f5eff0','#e6a49a','#b57870','#635658']},
+  {name:'Midnight Sapphire',    mode:'dark',  cat:'Luxury',    mood:'Deep watchmaker dial precision',     hf:'Outfit',              bf:'Inter',             bg:'#060a14', tx:'#eff4ff', ac:'#60a5fa', pal:['#060a14','#10182b','#eff4ff','#60a5fa','#1e3a8a','#d4af37']},
+  {name:'Imperial Amethyst',    mode:'dark',  cat:'Luxury',    mood:'Evening velvet and lilac luster',    hf:'Playfair Display',    bf:'Plus Jakarta Sans', bg:'#0b0712', tx:'#f5f0fa', ac:'#c084fc', pal:['#0b0712','#181126','#f5f0fa','#c084fc','#7e22ce','#e9d5ff']},
+  {name:'Smoked Topaz',         mode:'dark',  cat:'Luxury',    mood:'Single malt amber in shadow',        hf:'Lora',                bf:'DM Sans',           bg:'#0f0c09', tx:'#f3ece2', ac:'#d99b52', pal:['#0f0c09','#1c1712','#f3ece2','#d99b52','#8a5a2b','#594a3c']},
+  {name:'Deep Jade Brass',      mode:'dark',  cat:'Luxury',    mood:'Boutique hotel lounge richness',     hf:'Fraunces',            bf:'Manrope',           bg:'#07120e', tx:'#ecf4f0', ac:'#cfb06d', pal:['#07120e','#10241c','#ecf4f0','#cfb06d','#1b6b50','#6b8f80']},
+  {name:'Carbon & Copper',      mode:'dark',  cat:'Luxury',    mood:'Forged metal industrial luxury',     hf:'Space Grotesk',       bf:'Inter',             bg:'#0e0d0d', tx:'#f2efec', ac:'#df8453', pal:['#0e0d0d','#1a1817','#f2efec','#df8453','#8b4f2f','#78716c']},
+  {name:'Bordeaux Velvet',      mode:'dark',  cat:'Luxury',    mood:'Collector cellar moody elegance',    hf:'Playfair Display',    bf:'Lora',              bg:'#11070a', tx:'#f6edef', ac:'#e11d48', pal:['#11070a','#210f14','#f6edef','#e11d48','#fbbf24','#6b4852']},
+  {name:'Caviar & Ivory',       mode:'dark',  cat:'Luxury',    mood:'Classic Parisian haute couture',     hf:'Playfair Display',    bf:'Source Sans 3',     bg:'#0a0a0a', tx:'#f8f6f0', ac:'#e7d9b9', pal:['#0a0a0a','#171716','#f8f6f0','#e7d9b9','#8b8374','#383530']},
+  {name:'Obsidian Teal',        mode:'dark',  cat:'Luxury',    mood:'Deep ocean yacht instrument calm',   hf:'Outfit',              bf:'Inter',             bg:'#050d0e', tx:'#eaf6f6', ac:'#2dd4bf', pal:['#050d0e','#0f1f22','#eaf6f6','#2dd4bf','#0f766e','#8ab4b4']},
+  {name:'Nocturne Bronze',      mode:'dark',  cat:'Luxury',    mood:'Architectural dusk metalwork',       hf:'Fraunces',            bf:'Work Sans',         bg:'#0c0b09', tx:'#f2ede4', ac:'#c9955d', pal:['#0c0b09','#191612','#f2ede4','#c9955d','#6d4f2e','#a89f91']},
+  {name:'Midnight Ruby',        mode:'dark',  cat:'Luxury',    mood:'Spotlight theater crimson depth',    hf:'Montserrat',          bf:'Inter',             bg:'#0a0608', tx:'#f7f0f2', ac:'#f43f5e', pal:['#0a0608','#1a1014','#f7f0f2','#f43f5e','#9f1239','#d4b4bc']},
+  {name:'Eclipse Gilded',       mode:'dark',  cat:'Luxury',    mood:'Solar corona on deep black',         hf:'Outfit',              bf:'Plus Jakarta Sans', bg:'#060606', tx:'#f5f4f0', ac:'#eab308', pal:['#060606','#141310','#f5f4f0','#eab308','#a16207','#6b685c']},
+
+  // BLACK & DARK BACKGROUND — HIGH-CONTRAST NEON & CYBER ACCENTS (16)
+  {name:'Vantablack Lime',      mode:'dark',  cat:'Neon',      mood:'Sharp athletic speed on OLED',       hf:'Space Grotesk',       bf:'Inter',             bg:'#030303', tx:'#f5f7f2', ac:'#a3e635', pal:['#030303','#121410','#f5f7f2','#a3e635','#4d7c0f','#71717a']},
+  {name:'Pitch & Cyan Pulse',   mode:'dark',  cat:'Neon',      mood:'Electric telemetry on true black',   hf:'JetBrains Mono',      bf:'Inter',             bg:'#040709', tx:'#eaf8fb', ac:'#22d3ee', pal:['#040709','#0c161b','#eaf8fb','#22d3ee','#0284c7','#64748b']},
+  {name:'OLED Acid Yellow',     mode:'dark',  cat:'Neon',      mood:'Editorial rave poster contrast',     hf:'Bricolage Grotesque', bf:'Inter',             bg:'#050505', tx:'#fafafa', ac:'#facc15', pal:['#050505','#141410','#fafafa','#facc15','#713f12','#a1a1aa']},
+  {name:'Abyss Neon Mint',      mode:'dark',  cat:'Neon',      mood:'Bioluminescent calm clarity',        hf:'Space Grotesk',       bf:'Plus Jakarta Sans', bg:'#050b09', tx:'#ecfdf5', ac:'#2ee993', pal:['#050b09','#0f1e18','#ecfdf5','#2ee993','#059669','#6b8f80']},
+  {name:'Carbon Coral Flare',   mode:'dark',  cat:'Neon',      mood:'Electric launch energy in dark',     hf:'Bricolage Grotesque', bf:'DM Sans',           bg:'#0b090a', tx:'#fff5f5', ac:'#fb7185', pal:['#0b090a','#1a1416','#fff5f5','#fb7185','#e11d48','#736368']},
+  {name:'Void Signal Orange',   mode:'dark',  cat:'Neon',      mood:'Motorsport cockpit instrument pop',  hf:'Space Grotesk',       bf:'Inter',             bg:'#080808', tx:'#f5f5f4', ac:'#ff6b2b', pal:['#080808','#171412','#f5f5f4','#ff6b2b','#c2410c','#78716c']},
+  {name:'Midnight Plasma Blue', mode:'dark',  cat:'Neon',      mood:'Next-gen AI interface luminance',    hf:'Outfit',              bf:'Inter',             bg:'#05070f', tx:'#eef2ff', ac:'#6366f1', pal:['#05070f','#101526','#eef2ff','#6366f1','#38bdf8','#818cf8']},
+  {name:'Graphite Magenta',     mode:'dark',  cat:'Neon',      mood:'Creative sound studio punch',        hf:'Montserrat',          bf:'Plus Jakarta Sans', bg:'#0c0810', tx:'#fdf4ff', ac:'#e879f9', pal:['#0c0810','#1c1224','#fdf4ff','#e879f9','#a21caf','#867291']},
+  {name:'Obsidian Hyper Aqua',  mode:'dark',  cat:'Neon',      mood:'Deep-sea radar luminous focus',      hf:'JetBrains Mono',      bf:'DM Sans',           bg:'#040a0d', tx:'#ebfcff', ac:'#00e5ff', pal:['#040a0d','#0b1920','#ebfcff','#00e5ff','#0891b2','#5c7b88']},
+  {name:'Stealth Volt Green',   mode:'dark',  cat:'Neon',      mood:'Performance hardware precision',     hf:'Space Grotesk',       bf:'Work Sans',         bg:'#060806', tx:'#f0fdf4', ac:'#4ade80', pal:['#060806','#101711','#f0fdf4','#4ade80','#15803d','#647a68']},
+  {name:'Phantom Electric Ice', mode:'dark',  cat:'Neon',      mood:'Zero-gravity frost on black',        hf:'Outfit',              bf:'Manrope',           bg:'#05080c', tx:'#f0f9ff', ac:'#7dd3fc', pal:['#05080c','#0e1621','#f0f9ff','#7dd3fc','#0284c7','#7c93ad']},
+  {name:'Tarmac Solar Flare',   mode:'dark',  cat:'Neon',      mood:'High-visibility industrial edge',    hf:'Bricolage Grotesque', bf:'Inter',             bg:'#0a0a0b', tx:'#f8f8f6', ac:'#fb923c', pal:['#0a0a0b','#181617','#f8f8f6','#fb923c','#facc15','#71717a']},
+  {name:'Basalt Laser Violet',  mode:'dark',  cat:'Neon',      mood:'Modern synth aesthetic depth',       hf:'Space Grotesk',       bf:'DM Sans',           bg:'#09070d', tx:'#f5f3ff', ac:'#a78bfa', pal:['#09070d','#15111f','#f5f3ff','#a78bfa','#c084fc','#6d5e87']},
+  {name:'Jetstream Emerald',    mode:'dark',  cat:'Neon',      mood:'Trading terminal crisp contrast',    hf:'JetBrains Mono',      bf:'Inter',             bg:'#050706', tx:'#ecfdf5', ac:'#10b981', pal:['#050706','#0e1512','#ecfdf5','#10b981','#34d399','#5d746a']},
+  {name:'Shadow Crimson Neon',  mode:'dark',  cat:'Neon',      mood:'Dramatic esports and audio edge',    hf:'Montserrat',          bf:'Inter',             bg:'#070506', tx:'#fff1f2', ac:'#ff4d6d', pal:['#070506','#170e11','#fff1f2','#ff4d6d','#c9184a','#7a6369']},
+  {name:'Ink & Ultraviolet',    mode:'dark',  cat:'Neon',      mood:'Spatial computing luminous sheen',   hf:'Outfit',              bf:'Inter',             bg:'#06050d', tx:'#f3f0ff', ac:'#8b5cf6', pal:['#06050d','#131024','#f3f0ff','#8b5cf6','#38bdf8','#756f96']},
+
+  // BLACK & DARK BACKGROUND — ATMOSPHERIC & EDITORIAL DARK (12)
+  {name:'Twilight Cedar',       mode:'dark',  cat:'Atmospheric', mood:'Quiet cabin pines after dusk',     hf:'Fraunces',            bf:'Plus Jakarta Sans', bg:'#141c17', tx:'#eef2ec', ac:'#76c893', pal:['#141c17','#1e2b23','#eef2ec','#76c893','#3a7d44','#d9ed92']},
+  {name:'Midnight Lagoon',      mode:'dark',  cat:'Atmospheric', mood:'Deep harbor reflection calm',      hf:'Outfit',              bf:'Inter',             bg:'#0e1720', tx:'#eaf4fa', ac:'#38bdf8', pal:['#0e1720','#162636','#eaf4fa','#38bdf8','#0ea5e9','#818cf8']},
+  {name:'Espresso Roast',       mode:'dark',  cat:'Atmospheric', mood:'Dark-roast cafe evening warmth',   hf:'Playfair Display',    bf:'DM Sans',           bg:'#1b1411', tx:'#f6eee4', ac:'#d99b52', pal:['#1b1411','#2b201a','#f6eee4','#d99b52','#b56547','#a68a64']},
+  {name:'Plum Dusk',            mode:'dark',  cat:'Atmospheric', mood:'Soft twilight orchid hush',        hf:'Fraunces',            bf:'Manrope',           bg:'#191321', tx:'#f4eef8', ac:'#c084fc', pal:['#191321','#261d33','#f4eef8','#c084fc','#8b5cf6','#f472b6']},
+  {name:'Deep Emerald',         mode:'dark',  cat:'Atmospheric', mood:'Rainforest canopy after dark',     hf:'Lora',                bf:'Plus Jakarta Sans', bg:'#0f1e18', tx:'#eaf5ef', ac:'#34d399', pal:['#0f1e18','#183026','#eaf5ef','#34d399','#10b981','#a7f3d0']},
+  {name:'Stormy Horizon',       mode:'dark',  cat:'Atmospheric', mood:'North sea fog and steel light',    hf:'Plus Jakarta Sans',   bf:'Inter',             bg:'#13181f', tx:'#e9eff6', ac:'#60a5fa', pal:['#13181f','#1e2631','#e9eff6','#60a5fa','#2dd4bf','#94a3b8']},
+  {name:'Volcanic Ash Copper',  mode:'dark',  cat:'Atmospheric', mood:'Basalt ridge at sunset glow',      hf:'Bricolage Grotesque', bf:'DM Sans',           bg:'#141211', tx:'#f3eee9', ac:'#e07a5f', pal:['#141211','#221d1b','#f3eee9','#e07a5f','#b56547','#8c807a']},
+  {name:'Smoked Indigo Sand',   mode:'dark',  cat:'Atmospheric', mood:'Woven indigo linen in lamplight',  hf:'Lora',                bf:'Source Sans 3',     bg:'#121622', tx:'#f2ece1', ac:'#d4b98c', pal:['#121622','#1d2336','#f2ece1','#d4b98c','#64748b','#8d9cb8']},
+  {name:'Alpine Night Pine',    mode:'dark',  cat:'Atmospheric', mood:'Winter cabin stillness and glow',  hf:'Fraunces',            bf:'Work Sans',         bg:'#111816', tx:'#edf2f0', ac:'#8fb9a8', pal:['#111816','#1b2623','#edf2f0','#8fb9a8','#4e7868','#c9d6cf']},
+  {name:'Charcoal Fig',         mode:'dark',  cat:'Atmospheric', mood:'Warm editorial bistro sophistication',hf:'Playfair Display',   bf:'DM Sans',           bg:'#171215', tx:'#f5eef1', ac:'#d4849a', pal:['#171215','#251c21','#f5eef1','#d4849a','#8f4b60','#7e6c73']},
+  {name:'Ink & Terracotta',     mode:'dark',  cat:'Atmospheric', mood:'Mediterranean kiln night warmth',  hf:'Fraunces',            bf:'Plus Jakarta Sans', bg:'#131214', tx:'#f5f1ec', ac:'#d97757', pal:['#131214','#201d21','#f5f1ec','#d97757','#9c4d35','#877e78']},
+  {name:'Slate Storm Ice',      mode:'dark',  cat:'Atmospheric', mood:'High-altitude crisp blue silence', hf:'Manrope',             bf:'Inter',             bg:'#10151c', tx:'#ecf1f7', ac:'#93c5fd', pal:['#10151c','#19222d','#ecf1f7','#93c5fd','#38bdf8','#64748b']}
 ];
 const FONT_PAIRS = [
   ['Fraunces','Plus Jakarta Sans'],['Playfair Display','Lora'],['Space Grotesk','Inter'],
@@ -1589,37 +2052,259 @@ function randomHarmony(){
   const s2 = hslToHex((baseH + off*2)%360, 48, 52);
   const s3 = hslToHex((baseH + 40)%360, 36, dark?30:72);
   const s4 = hslToHex((baseH + 200)%360, 26, dark?22:84);
-  return {name:`${mode} #${baseH}`, bg, tx, ac, pal:[bg, tx, ac, s2, s3, s4]};
+  return {name:`${mode} #${baseH}`, mode: dark?'dark':'light', cat:'Generated', mood:'Algorithmic color harmony', bg, tx, ac, pal:[bg, tx, ac, s2, s3, s4]};
 }
+
+// CURATED VAULT STATE & HELPERS
+let vaultMode = 'all';
+let vaultCat = 'All';
+let vaultQuery = '';
+let vaultActiveName = 'Forest Canopy';
+let lastSurpriseName = '';
+
+function getVaultFiltered(){
+  const q = vaultQuery.toLowerCase().trim();
+  return SURPRISE_PALETTES.filter(p => {
+    if(vaultMode !== 'all' && p.mode !== vaultMode) return false;
+    if(vaultCat !== 'All' && p.cat !== vaultCat) return false;
+    if(!q) return true;
+    return p.name.toLowerCase().includes(q)
+      || p.cat.toLowerCase().includes(q)
+      || p.mode.toLowerCase().includes(q)
+      || (p.mood && p.mood.toLowerCase().includes(q))
+      || (p.hf && p.hf.toLowerCase().includes(q))
+      || (p.bf && p.bf.toLowerCase().includes(q))
+      || p.bg.toLowerCase().includes(q)
+      || p.tx.toLowerCase().includes(q)
+      || p.ac.toLowerCase().includes(q);
+  });
+}
+
+function updateVaultSpotlight(p){
+  const spot = $('vaultSpotlight');
+  if(!spot || !p) return;
+  const r = ratio(p.bg, p.tx);
+  const sf = mix(p.bg, p.tx, .06);
+  const bd = mix(p.bg, p.tx, .2);
+  spot.style.background = sf;
+  spot.style.color = p.tx;
+  spot.style.borderColor = bd;
+  $('spotEyebrow').textContent = `Active in Studio · ${p.cat} · ${p.mode === 'dark' ? 'Black & Dark' : 'White & Light'} · ${r.toFixed(1)}:1 ${r >= 7 ? 'AAA' : 'AA'}`;
+  $('spotName').textContent = p.name;
+  $('spotName').style.fontFamily = `'${p.hf || $('hf').value}', Georgia, serif`;
+  $('spotMood').textContent = `${p.mood || 'Curated design tokens'} · ${p.hf || $('hf').value} + ${p.bf || $('bf').value}`;
+  $('spotSwatches').innerHTML = p.pal.slice(0, 6).map(c =>
+    `<button type="button" class="vault-spot-dot" data-copyhex="${c}" style="background:${c}" title="Copy ${c.toUpperCase()}" aria-label="Copy ${c.toUpperCase()}"></button>`
+  ).join('');
+  const copyBtn = $('spotCopyCss'), scrollBtn = $('spotScrollTop');
+  copyBtn.style.background = p.ac;
+  copyBtn.style.color = best(p.ac);
+  copyBtn.style.borderColor = 'transparent';
+  scrollBtn.style.background = 'transparent';
+  scrollBtn.style.color = p.tx;
+  scrollBtn.style.borderColor = bd;
+}
+
+function applyVaultPalette(p, showToast = true){
+  palette = [...p.pal];
+  $('bg').value = p.bg;
+  $('tx').value = p.tx;
+  $('ac').value = p.ac;
+  if(p.hf && FONTS.includes(p.hf)) $('hf').value = p.hf;
+  if(p.bf && FONTS.includes(p.bf)) $('bf').value = p.bf;
+  $('swatches').dataset.p = '';
+  vaultActiveName = p.name;
+  lastSurpriseName = p.name;
+  syncFontPickers();
+  render();
+  updateVaultSpotlight(p);
+  const grid = $('vaultGrid');
+  if(grid){
+    grid.querySelectorAll('.v-card').forEach(card => {
+      card.classList.toggle('active', card.dataset.vname === p.name);
+    });
+  }
+  if(showToast){
+    toast(`${p.name} · ${p.mode === 'dark' ? 'Dark' : 'Light'} · ${$('hf').value} + ${$('bf').value}`);
+  }
+}
+
+function pickSurprise(forceMode = null){
+  let pool = forceMode ? SURPRISE_PALETTES.filter(p => p.mode === forceMode) : getVaultFiltered();
+  if(!pool.length) pool = SURPRISE_PALETTES;
+  const fresh = pool.filter(p => p.name !== lastSurpriseName);
+  const chosen = pick(fresh.length ? fresh : pool);
+  applyVaultPalette(chosen, false);
+  toast(`Surprise (${chosen.mode === 'dark' ? 'Dark' : 'Light'}): ${chosen.name} · ${$('hf').value} + ${$('bf').value}`);
+}
+
+function renderVaultCats(){
+  const catsEl = $('vaultCats');
+  if(!catsEl) return;
+  const modePool = vaultMode === 'all' ? SURPRISE_PALETTES : SURPRISE_PALETTES.filter(p => p.mode === vaultMode);
+  const cats = ['All', ...new Set(modePool.map(p => p.cat))];
+  if(!cats.includes(vaultCat)) vaultCat = 'All';
+  catsEl.innerHTML = cats.map(c => {
+    const count = c === 'All' ? modePool.length : modePool.filter(p => p.cat === c).length;
+    return `<button type="button" class="vault-cat ${vaultCat === c ? 'on' : ''}" data-vcat="${esc(c)}">${esc(c)} <span style="opacity:.62;font-variant-numeric:tabular-nums">${count}</span></button>`;
+  }).join('');
+}
+
+function renderVault(){
+  const grid = $('vaultGrid');
+  if(!grid) return;
+  const lightCount = SURPRISE_PALETTES.filter(p => p.mode === 'light').length;
+  const darkCount = SURPRISE_PALETTES.filter(p => p.mode === 'dark').length;
+  $('vaultCountKicker').textContent = `${SURPRISE_PALETTES.length} curated combinations · ${lightCount} white & light · ${darkCount} black & dark`;
+  const allBtn = $('vaultModeSeg').querySelector('[data-vmode="all"]');
+  if(allBtn) allBtn.textContent = `All ${SURPRISE_PALETTES.length}`;
+  renderVaultCats();
+  const list = getVaultFiltered();
+  $('vaultShowing').textContent = `Showing ${list.length} of ${SURPRISE_PALETTES.length}`;
+  $('vaultClearQ').classList.toggle('on', !!vaultQuery);
+
+  if(!list.length){
+    grid.innerHTML = `<div class="vault-empty"><strong>No matching combinations</strong>Try clearing your search or switching back to All surfaces.</div>`;
+    return;
+  }
+
+  const weights = [44, 20, 14, 10, 6, 6];
+  grid.innerHTML = list.map((p, idx) => {
+    const r = ratio(p.bg, p.tx);
+    const grade = r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'Check';
+    const onAc = best(p.ac);
+    const bar = p.pal.slice(0, 6).map((c, j) => {
+      const ink = best(c);
+      return `<button type="button" style="flex:${weights[j] || 8};background:${c};--swatch-ink:${ink}" data-copyhex="${c}" data-hex="${c.toUpperCase()}" title="Copy ${c.toUpperCase()}" aria-label="Copy ${c.toUpperCase()}"></button>`;
+    }).join('');
+    const num = String(SURPRISE_PALETTES.indexOf(p) + 1).padStart(3, '0');
+    const isAct = p.name === vaultActiveName;
+    return `<article class="v-card ${isAct ? 'active' : ''}" data-vname="${esc(p.name)}" tabindex="0" role="button" aria-label="Load ${esc(p.name)} palette">
+      <div class="v-stage" style="background:${p.bg};color:${p.tx}">
+        <div class="v-stage-top">
+          <div class="v-glyph" style="font-family:'${esc(p.hf)}',Georgia,serif">Aa</div>
+          <div class="v-contrast">${r.toFixed(1)}:1 ${grade}</div>
+        </div>
+        <div class="v-stage-bottom">
+          <div class="v-mini-lines">
+            <i style="background:${p.tx}"></i>
+            <i style="background:${p.tx}"></i>
+          </div>
+          <span class="v-mini-cta" style="background:${p.ac};color:${onAc}">Action</span>
+        </div>
+      </div>
+      <div class="v-ratio">${bar}</div>
+      <div class="v-body">
+        <div class="v-head-row">
+          <div class="v-name">${esc(p.name)}</div>
+          <div class="v-idx">${num}</div>
+        </div>
+        <div class="v-meta">
+          <span>${esc(p.cat)}</span>
+          <span class="sep">&middot;</span>
+          <span>${p.mode === 'dark' ? 'Dark' : 'Light'}</span>
+          <span class="sep">&middot;</span>
+          <span>${esc(p.hf)}</span>
+        </div>
+        <div class="v-foot">
+          <span class="v-hexes">${p.bg.toUpperCase()} / ${p.ac.toUpperCase()}</span>
+          <div class="v-actions">
+            <button type="button" class="v-act" data-vcss="${esc(p.name)}">CSS</button>
+            <button type="button" class="v-act primary" data-vload="${esc(p.name)}">Apply</button>
+          </div>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function initVault(){
+  if(!$('vaultGrid')) return;
+  const activeObj = SURPRISE_PALETTES.find(p => p.name === vaultActiveName) || SURPRISE_PALETTES[0];
+  updateVaultSpotlight(activeObj);
+  renderVault();
+
+  $('vaultModeSeg').onclick = e => {
+    const b = e.target.closest('button[data-vmode]');
+    if(!b) return;
+    vaultMode = b.dataset.vmode;
+    $('vaultModeSeg').querySelectorAll('button').forEach(btn => {
+      const on = btn === b;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderVault();
+  };
+  $('vaultCats').onclick = e => {
+    const b = e.target.closest('button[data-vcat]');
+    if(!b) return;
+    vaultCat = b.dataset.vcat;
+    renderVault();
+  };
+  $('vaultSearch').oninput = e => {
+    vaultQuery = e.target.value;
+    renderVault();
+  };
+  $('vaultClearQ').onclick = () => {
+    vaultQuery = '';
+    $('vaultSearch').value = '';
+    renderVault();
+    $('vaultSearch').focus();
+  };
+  $('surpriseLight').onclick = () => pickSurprise('light');
+  $('surpriseDark').onclick = () => pickSurprise('dark');
+  $('surpriseAny').onclick = () => pickSurprise(null);
+  $('spotCopyCss').onclick = () => {
+    const t = currentTheme(), c = generateAiTokens(t).colors;
+    copyText(`:root{--bg:${c.background.hex};--surface:${c.surface.hex};--border:${c.border.hex};--text:${c.text.hex};--muted:${c.mutedText.hex};--accent:${c.accent.hex};--on-accent:${c.onAccent.hex};--font-heading:'${t.hf}',serif;--font-body:'${t.bf}',sans-serif;}`, 'CSS copied.');
+  };
+  $('spotScrollTop').onclick = () => {
+    const el = $('studio');
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  };
+  $('spotSwatches').onclick = e => {
+    const b = e.target.closest('button[data-copyhex]');
+    if(!b) return;
+    copyText(b.dataset.copyhex.toUpperCase(), `Copied ${b.dataset.copyhex.toUpperCase()}`);
+  };
+  const handleVaultCardActivate = e => {
+    const copyEl = e.target.closest('[data-copyhex]');
+    if(copyEl){
+      e.stopPropagation();
+      copyText(copyEl.dataset.copyhex.toUpperCase(), `Copied ${copyEl.dataset.copyhex.toUpperCase()}`);
+      return;
+    }
+    const cssEl = e.target.closest('[data-vcss]');
+    if(cssEl){
+      e.stopPropagation();
+      const p = SURPRISE_PALETTES.find(x => x.name === cssEl.dataset.vcss);
+      if(!p) return;
+      const sf = mix(p.bg, p.tx, .045), bd = mix(p.bg, p.tx, .16), mt = safeMuted(p.bg, p.tx), on = best(p.ac);
+      copyText(`:root{--bg:${p.bg};--surface:${sf};--border:${bd};--text:${p.tx};--muted:${mt};--accent:${p.ac};--on-accent:${on};--font-heading:'${p.hf}',serif;--font-body:'${p.bf}',sans-serif;}`, `Copied ${p.name} CSS`);
+      return;
+    }
+    const card = e.target.closest('.v-card');
+    if(!card) return;
+    const p = SURPRISE_PALETTES.find(x => x.name === card.dataset.vname);
+    if(p) applyVaultPalette(p, true);
+  };
+  $('vaultGrid').onclick = handleVaultCardActivate;
+  $('vaultGrid').onkeydown = e => {
+    if(e.key === 'Enter' || e.key === ' '){
+      const card = e.target.closest('.v-card');
+      if(card && e.target === card){
+        e.preventDefault();
+        const p = SURPRISE_PALETTES.find(x => x.name === card.dataset.vname);
+        if(p) applyVaultPalette(p, true);
+      }
+    }
+  };
+}
+
 let surpriseTick = 0;
 $('shuffle').onclick = () => {
   surpriseTick++;
-  const r = Math.random();
-  let label = '';
-  if(r < 0.50){
-    const p = pick(SURPRISE_PALETTES);
-    palette = [...p.pal];
-    $('bg').value = p.bg; $('tx').value = p.tx; $('ac').value = p.ac;
-    label = p.name;
-  } else if(r < 0.85){
-    const h = randomHarmony();
-    palette = [...h.pal];
-    $('bg').value = h.bg; $('tx').value = h.tx; $('ac').value = h.ac;
-    label = h.name;
-  } else {
-    const bg = pick(palette);
-    const top = [...palette].sort((a,b) => ratio(bg,b) - ratio(bg,a))[0];
-    $('bg').value = bg;
-    $('tx').value = ratio(bg,top) >= 4.5 ? top : best(bg);
-    $('ac').value = pick(palette.filter(c => c !== bg)) || '#3a7d44';
-    label = 'Palette Remix';
-  }
-  const [hf, bf] = pick(FONT_PAIRS);
-  $('hf').value = hf; $('bf').value = bf;
-  $('swatches').dataset.p = '';
-  syncFontPickers();
-  render();
-  toast(`Surprise: ${label} · ${hf} + ${bf}`);
+  pickSurprise(null);
 };
 $('invertMode').onclick = () => {
   const dark = lum($('bg').value) < .4;
@@ -2037,6 +2722,7 @@ $('ac').value = '#3a7d44';
 
 render();
 initHome();
+initVault();
 renderLib();
 renderMeanings();
 renderInfo();
